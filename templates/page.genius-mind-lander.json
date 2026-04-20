@@ -1,0 +1,1140 @@
+{
+  
+  "sections": {
+    "announcement-bar": {
+      "type": "gm-announcement-bar",
+      "blocks": {
+        "block_announce_1": {
+          "type": "highlight",
+          "settings": {
+            "text": "Free UK Shipping Over £40"
+          }
+        },
+        "block_announce_2": {
+          "type": "message",
+          "settings": {
+            "text": "90-Day Money Back Guarantee"
+          }
+        },
+        "block_announce_3": {
+          "type": "message",
+          "settings": {
+            "text": "Subscribe & Save"
+          }
+        }
+      },
+      "block_order": [
+        "block_announce_1",
+        "block_announce_2",
+        "block_announce_3"
+      ],
+      "settings": {}
+    },
+    "header": {
+      "type": "gm-header",
+      "blocks": {
+        "block_header_1": {
+          "type": "nav_link",
+          "settings": {
+            "label": "Ingredients",
+            "url": "#ingredients"
+          }
+        },
+        "block_header_2": {
+          "type": "nav_link",
+          "settings": {
+            "label": "Science",
+            "url": "#stats"
+          }
+        },
+        "block_header_3": {
+          "type": "nav_link",
+          "settings": {
+            "label": "Reviews",
+            "url": "#reviews"
+          }
+        },
+        "block_header_4": {
+          "type": "nav_link",
+          "settings": {
+            "label": "FAQ",
+            "url": "#faq"
+          }
+        }
+      },
+      "block_order": [
+        "block_header_1",
+        "block_header_2",
+        "block_header_3",
+        "block_header_4"
+      ],
+      "settings": {
+        "logo_first": "Just",
+        "logo_second": "Floow",
+        "cta_text": "Shop Now"
+      }
+    },
+    "offer-bar": {
+      "type": "gm-offer-bar",
+      "settings": {
+        "sale_label": "Flash Sale Ends In:",
+        "save_text": "Save up to £15",
+        "cta_text": "Shop the Sale"
+      }
+    },
+    "hero": {
+      "type": "gm-hero",
+      "blocks": {
+        "block_hero_1": {
+          "type": "carousel_image",
+          "settings": {
+            "alt": "Genius Mind 3-bottle bundle"
+          }
+        },
+        "block_hero_2": {
+          "type": "carousel_image",
+          "settings": {
+            "alt": "Genius Mind single bottle with ingredients"
+          }
+        },
+        "block_hero_3": {
+          "type": "carousel_image",
+          "settings": {
+            "alt": "Person taking Genius Mind capsule"
+          }
+        },
+        "block_hero_4": {
+          "type": "carousel_comparison",
+          "settings": {
+            "eyebrow": "Clinical Comparison",
+            "title": "Genius Mind vs <span>Others</span>"
+          }
+        },
+        "block_hero_5": {
+          "type": "carousel_image",
+          "settings": {
+            "alt": "Genius Mind supplement facts label"
+          }
+        },
+        "block_hero_6": {
+          "type": "perk",
+          "settings": {
+            "emoji": "💰",
+            "text": "Maximum savings – lowest price per serving"
+          }
+        },
+        "block_hero_7": {
+          "type": "perk",
+          "settings": {
+            "emoji": "🛡️",
+            "text": "90-Day Money-Back Guarantee"
+          }
+        },
+        "block_hero_8": {
+          "type": "perk",
+          "settings": {
+            "emoji": "👨‍👩‍👧‍👦",
+            "text": "Share with family and friends"
+          }
+        },
+        "block_hero_9": {
+          "type": "perk",
+          "settings": {
+            "emoji": "🎁",
+            "text": "Free Mystery Gift"
+          }
+        },
+        "block_hero_10": {
+          "type": "perk",
+          "settings": {
+            "emoji": "🚚",
+            "text": "Free UK Shipping"
+          }
+        },
+        "block_hero_11": {
+          "type": "perk",
+          "settings": {
+            "emoji": "⏸️",
+            "text": "Cancel or pause anytime"
+          }
+        },
+        "block_hero_12": {
+          "type": "dropdown",
+          "settings": {
+            "title": "Ingredients",
+            "content": "16 clinically-dosed ingredients including Ginkgo Biloba (50:1), Bacopa Monnieri (11:1), Panax Ginseng (20:1), Lion's Mane (4:1), L-Tyrosine, L-Choline, Guarana, Sage, Rosemary, Phosphatidylserine, Zinc, and B-Vitamins. Every dose fully disclosed - no proprietary blends."
+          }
+        },
+        "block_hero_13": {
+          "type": "dropdown",
+          "settings": {
+            "title": "How to Take",
+            "content": "Take 2 capsules daily with water, ideally in the morning or 1 hour before a demanding task. Each bottle contains 60 capsules (30-day supply). For best results, use consistently for 8+ weeks to allow adaptogenic ingredients to build up."
+          }
+        },
+        "block_hero_14": {
+          "type": "dropdown",
+          "settings": {
+            "title": "Quality & Testing",
+            "content": "Manufactured in a GMP-certified UK facility. Vegan HPMC capsules, gluten-free, non-GMO. No artificial fillers, no hidden dosages. Every batch is third-party tested for purity and potency."
+          }
+        },
+        "block_hero_15": {
+          "type": "dropdown",
+          "settings": {
+            "title": "Shipping & Returns",
+            "content": "Free UK shipping on orders over £40. Same-day dispatch on orders placed before 2pm. 90-day money-back guarantee - if you're not completely satisfied, email hello@justfloow.com for a full refund. No questions asked."
+          }
+        }
+      },
+      "block_order": [
+        "block_hero_1",
+        "block_hero_2",
+        "block_hero_3",
+        "block_hero_4",
+        "block_hero_5",
+        "block_hero_6",
+        "block_hero_7",
+        "block_hero_8",
+        "block_hero_9",
+        "block_hero_10",
+        "block_hero_11",
+        "block_hero_12",
+        "block_hero_13",
+        "block_hero_14",
+        "block_hero_15"
+      ],
+      "settings": {
+        "review_text": "4.6 from 673 Reviews",
+        "customers_text": "100K+ customers",
+        "title_line1": "Genius Mind Nootropic:",
+        "title_line2": "Brain Supplement",
+        "subtitle": "16 clinically-dosed ingredients in one capsule – designed to replace the need for 5+ separate supplements while supporting focus, energy, memory, and cognitive performance.",
+        "meta_tag_1": "Nootropic Brain Supplement",
+        "meta_tag_2": "60 Capsules per Bottle",
+        "subscribe_header": "Subscribe & Save:",
+        "plan_90_name": "90-Day Supply",
+        "plan_90_save": "Save 20%",
+        "plan_90_price": "19.99",
+        "plan_90_suffix": "/mo",
+        "plan_90_billing": "Billed £59.99 GBP every 12 weeks",
+        "plan_90_per_serving": "£0.67 / SERVING",
+        "plan_90_top_tag": "SAVE 20% + FREE GIFTS",
+        "plan_90_badge": "Best Value",
+        "plan_30_name": "30-Day Supply",
+        "plan_30_save": "Save 10%",
+        "plan_30_price": "22.49",
+        "plan_30_suffix": "/mo",
+        "plan_30_billing": "Billed £22.49 GBP every 4 weeks",
+        "plan_30_per_serving": "£0.75 / SERVING",
+        "otp_text": "One Time Purchase £24.99",
+        "cta_prefix": "Add to Cart –",
+        "trust_1": "🛡️ 90-Day Money Back",
+        "trust_2": "🚚 Free UK Shipping over £40",
+        "trust_3": "⚡ Same-Day Dispatch"
+      }
+    },
+    "trust-bar": {
+      "type": "gm-trust-bar",
+      "blocks": {
+        "block_trust_1": {
+          "type": "trust_item",
+          "settings": {
+            "text": "🇬🇧 Made in UK"
+          }
+        },
+        "block_trust_2": {
+          "type": "trust_item",
+          "settings": {
+            "text": "🌿 100% Natural"
+          }
+        },
+        "block_trust_3": {
+          "type": "trust_item",
+          "settings": {
+            "text": "🔬 Nutritionist Formulated"
+          }
+        },
+        "block_trust_4": {
+          "type": "trust_item",
+          "settings": {
+            "text": "✅ Non-GMO"
+          }
+        },
+        "block_trust_5": {
+          "type": "trust_item",
+          "settings": {
+            "text": "🛡️ 90-Day Guarantee"
+          }
+        },
+        "block_trust_6": {
+          "type": "trust_item",
+          "settings": {
+            "text": "🌱 Vegan"
+          }
+        }
+      },
+      "block_order": [
+        "block_trust_1",
+        "block_trust_2",
+        "block_trust_3",
+        "block_trust_4",
+        "block_trust_5",
+        "block_trust_6"
+      ],
+      "settings": {}
+    },
+    "benefits": {
+      "type": "gm-benefits",
+      "blocks": {
+        "block_benefits_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "🏆",
+            "title": "Replaces 5+ Supplements",
+            "description": "Vitamins, adaptogens, nootropics, amino acids, and antioxidants - all in one capsule. Simplify your routine and save money."
+          }
+        },
+        "block_benefits_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "🔬",
+            "title": "No Proprietary Blends",
+            "description": "Every single ingredient and dosage is printed on the label. No hidden formulas, no filler - full transparency, always."
+          }
+        },
+        "block_benefits_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "🇬🇧",
+            "title": "Made in the UK",
+            "description": "Manufactured in a GMP-certified UK facility. Vegan, gluten-free, non-GMO. Trusted by over 100,000 customers nationwide."
+          }
+        },
+        "block_benefits_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "💰",
+            "title": "From Just £0.67/Day",
+            "description": "At 3-bottle pricing, Genius Mind costs less than a coffee. 90-day money-back guarantee if you don't feel the difference."
+          }
+        }
+      },
+      "block_order": [
+        "block_benefits_1",
+        "block_benefits_2",
+        "block_benefits_3",
+        "block_benefits_4"
+      ],
+      "settings": {
+        "eyebrow": "WHY GENIUS MIND",
+        "heading_plain": "4 Reasons Customers",
+        "heading_accent": "Switch to Genius Mind"
+      }
+    },
+    "animated-stats": {
+      "type": "gm-animated-stats",
+      "blocks": {
+        "block_stats_1": {
+          "type": "stat",
+          "settings": {
+            "label": "More Focus",
+            "value": 89,
+            "suffix": "%",
+            "description": "Of users reported improved concentration within 2 weeks"
+          }
+        },
+        "block_stats_2": {
+          "type": "stat",
+          "settings": {
+            "label": "Better Memory",
+            "value": 76,
+            "suffix": "%",
+            "description": "Of users noticed sharper recall after 30 days"
+          }
+        },
+        "block_stats_3": {
+          "type": "stat",
+          "settings": {
+            "label": "Cleaner Energy",
+            "value": 82,
+            "suffix": "%",
+            "description": "Of users reduced caffeine intake after switching"
+          }
+        },
+        "block_stats_4": {
+          "type": "stat",
+          "settings": {
+            "label": "Less Brain Fog",
+            "value": 91,
+            "suffix": "%",
+            "description": "Of users experienced clearer thinking daily"
+          }
+        }
+      },
+      "block_order": [
+        "block_stats_1",
+        "block_stats_2",
+        "block_stats_3",
+        "block_stats_4"
+      ],
+      "settings": {
+        "eyebrow": "BACKED BY RESULTS",
+        "heading_plain": "Clinically Researched.",
+        "heading_accent": "Customer Proven."
+      }
+    },
+    "social-proof": {
+      "type": "gm-social-proof",
+      "blocks": {
+        "block_social_1": {
+          "type": "video",
+          "settings": {
+            "name": "James T.",
+            "title": "Genius Mind Changed My Life"
+          }
+        },
+        "block_social_2": {
+          "type": "video",
+          "settings": {
+            "name": "Sarah M.",
+            "title": "Finally Found Focus"
+          }
+        },
+        "block_social_3": {
+          "type": "video",
+          "settings": {
+            "name": "Dr. Emily R.",
+            "title": "Why I Recommend Genius Mind"
+          }
+        }
+      },
+      "block_order": [
+        "block_social_1",
+        "block_social_2",
+        "block_social_3"
+      ],
+      "settings": {
+        "eyebrow": "TRUSTED ACROSS THE UK",
+        "heading_line1": "What Our Customers Are Saying",
+        "heading_line2": "Real stories. Real results.",
+        "customer_count": "100K+",
+        "customer_label": "customer purchases",
+        "servings_count": "3M+",
+        "servings_label": "servings worldwide",
+        "rating": "4.6/5",
+        "rating_label": "average rating"
+      }
+    },
+    "reviews": {
+      "type": "gm-reviews",
+      "blocks": {
+        "block_reviews_1": {
+          "type": "review",
+          "settings": {
+            "name": "James T.",
+            "initials": "JT",
+            "tag": "GAME CHANGER",
+            "text": "I've been taking Genius Mind for 3 months now and the difference is night and day. My focus at work has improved dramatically - I can actually sit through meetings without my mind wandering. The brain fog I used to get every afternoon has completely gone.",
+            "featured": true,
+            "date": "2 weeks ago"
+          }
+        },
+        "block_reviews_2": {
+          "type": "review",
+          "settings": {
+            "name": "Sarah M.",
+            "initials": "SM",
+            "tag": "FINALLY FOCUSED",
+            "text": "As someone who's struggled with focus their whole life, this has been incredible. I'm more productive, more present, and my memory has noticeably improved. I recommend it to everyone.",
+            "featured": true,
+            "date": "2 weeks ago"
+          }
+        },
+        "block_reviews_3": {
+          "type": "review",
+          "settings": {
+            "name": "Dr. Emily R.",
+            "initials": "ER",
+            "tag": "DOCTOR APPROVED",
+            "text": "I'm a GP and I was skeptical. But the ingredient profile is solid - clinical dosages, high-ratio extracts, no proprietary blends. I started taking it myself and now recommend it to patients looking for cognitive support.",
+            "featured": true,
+            "date": "2 weeks ago"
+          }
+        },
+        "block_reviews_4": {
+          "type": "review",
+          "settings": {
+            "name": "Mark D.",
+            "initials": "MD",
+            "tag": "BETTER THAN COFFEE",
+            "text": "Replaced my 4-coffees-a-day habit. Cleaner energy, no jitters, no crash. My afternoon slump has disappeared entirely.",
+            "featured": false,
+            "date": "2 weeks ago"
+          }
+        },
+        "block_reviews_5": {
+          "type": "review",
+          "settings": {
+            "name": "Lucy K.",
+            "initials": "LK",
+            "tag": "MEMORY BOOST",
+            "text": "At 55, I was worried about my memory declining. After 6 weeks on Genius Mind, I'm sharper than I've been in years. I can remember names, dates - things that used to slip away.",
+            "featured": false,
+            "date": "2 weeks ago"
+          }
+        },
+        "block_reviews_6": {
+          "type": "review",
+          "settings": {
+            "name": "Tom C.",
+            "initials": "TC",
+            "tag": "EXAM SUCCESS",
+            "text": "Used this throughout my final year at uni. Revision sessions went from 2 hours of struggle to 4+ hours of deep focus. Got a First. Enough said.",
+            "featured": false,
+            "date": "2 weeks ago"
+          }
+        }
+      },
+      "block_order": [
+        "block_reviews_1",
+        "block_reviews_2",
+        "block_reviews_3",
+        "block_reviews_4",
+        "block_reviews_5",
+        "block_reviews_6"
+      ],
+      "settings": {
+        "heading_plain": "Real People.",
+        "heading_accent": "Real Results.",
+        "subheading": "Don't just take our word for it - hear from thousands of Genius Mind customers."
+      }
+    },
+    "ingredients": {
+      "type": "gm-ingredients",
+      "blocks": {
+        "block_ing_1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ginkgo Biloba",
+            "extract": "50:1 Extract",
+            "dose": "120mg",
+            "benefit": "Cerebral blood flow & oxygen delivery to brain",
+            "svg_path": "M12 2a7 7 0 0 0-4.6 12.3A3 3 0 0 0 6 17v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1a3 3 0 0 0-1.4-2.7A7 7 0 0 0 12 2m-1 14h2m-3 2h4"
+          }
+        },
+        "block_ing_2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Panax Ginseng",
+            "extract": "20:1 Extract",
+            "dose": "100mg",
+            "benefit": "Adaptogen for stress resilience & mental stamina",
+            "svg_path": "M13 2L3 14h9l-1 8 10-12h-9l1-8"
+          }
+        },
+        "block_ing_3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "L-Choline",
+            "extract": "Bitartrate",
+            "dose": "100mg",
+            "benefit": "Acetylcholine precursor for memory & learning",
+            "svg_path": "M9 21h6m-6-2h6a5 5 0 0 0 3-9A7 7 0 1 0 6 10a5 5 0 0 0 3 9"
+          }
+        },
+        "block_ing_4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "L-Tyrosine",
+            "extract": "",
+            "dose": "100mg",
+            "benefit": "Dopamine precursor, focus under stress",
+            "svg_path": "M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0m0-4a4 4 0 1 0 0 8a4 4 0 0 0 0-8m0-4a8 8 0 1 0 0 16a8 8 0 0 0 0-16"
+          }
+        },
+        "block_ing_5": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Guarana Seed",
+            "extract": "",
+            "dose": "90mg",
+            "benefit": "Natural sustained energy without crashes",
+            "svg_path": "M6 7h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2m16 4v2M7 10v4m3-4v4m3-4v4"
+          }
+        },
+        "block_ing_6": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Bacopa Monnieri",
+            "extract": "11:1 Extract",
+            "dose": "80mg",
+            "benefit": "Memory consolidation, retention & recall",
+            "svg_path": "M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14l-8-4-8 4m4-14h8m-8 4h6"
+          }
+        },
+        "block_ing_7": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lion's Mane",
+            "extract": "4:1 Extract",
+            "dose": "80mg",
+            "benefit": "NGF stimulation, neural pathway growth",
+            "svg_path": "M12 19V12m-4 7c-2 0-4-1-4-3 0-4 3-8 8-8s8 4 8 8c0 2-2 3-4 3m-2-7c0-1.5 1-3 2-3"
+          }
+        },
+        "block_ing_8": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Sage Leaf",
+            "extract": "4:1 Extract",
+            "dose": "75mg",
+            "benefit": "Memory & cognitive enhancement",
+            "svg_path": "M12 22c4-4 8-8 8-14-6 0-10 4-14 8m6 6c-4-4-8-8-8-14 6 0 10 4 14 8"
+          }
+        },
+        "block_ing_9": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Phosphatidylserine",
+            "extract": "",
+            "dose": "35mg",
+            "benefit": "Cell membrane integrity, stress response",
+            "svg_path": "M7 4v16m10-16v16M7 8h10M7 12h10M7 16h10"
+          }
+        },
+        "block_ing_10": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Rosemary",
+            "extract": "5:1 Extract",
+            "dose": "20mg",
+            "benefit": "Neuroprotective, cognitive clarity",
+            "svg_path": "M12 22V12m0 0c-3-3-7-3-9 0m9 0c3-3 7-3 9 0M7 4c0 3 2 5 5 5m0 0c3 0 5-2 5-5"
+          }
+        },
+        "block_ing_11": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Vitamin B12",
+            "extract": "Methylcobalamin",
+            "dose": "500μg",
+            "benefit": "Nerve health & neurotransmitter communication",
+            "svg_path": "M10.5 1.5l-8 8a5 5 0 0 0 7 7l8-8a5 5 0 0 0-7-7m-2 5l4 4"
+          }
+        },
+        "block_ing_12": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Vitamin B6",
+            "extract": "",
+            "dose": "10mg (714% RI)",
+            "benefit": "Neurotransmitter synthesis",
+            "svg_path": "M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8m9.7 4.3l-1.5-.9a7.7 7.7 0 0 0 0-2.8l1.5-.9"
+          }
+        },
+        "block_ing_13": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Zinc",
+            "extract": "",
+            "dose": "10mg (100% RI)",
+            "benefit": "Cognitive function, learning & memory",
+            "svg_path": "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"
+          }
+        },
+        "block_ing_14": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Niacin (B3)",
+            "extract": "",
+            "dose": "32mg",
+            "benefit": "NAD+ production, cellular energy",
+            "svg_path": "M12 22c4 0 7-3 7-7 0-3-2-5-3.5-7.5L12 3l-3.5 4.5C7 9.5 5 12 5 15c0 4 3 7 7 7m0-4a3 3 0 0 1-3-3c0-1.5 3-5 3-5s3 3.5 3 5a3 3 0 0 1-3 3"
+          }
+        }
+      },
+      "block_order": [
+        "block_ing_1",
+        "block_ing_2",
+        "block_ing_3",
+        "block_ing_4",
+        "block_ing_5",
+        "block_ing_6",
+        "block_ing_7",
+        "block_ing_8",
+        "block_ing_9",
+        "block_ing_10",
+        "block_ing_11",
+        "block_ing_12",
+        "block_ing_13",
+        "block_ing_14"
+      ],
+      "settings": {
+        "eyebrow": "FULL TRANSPARENCY",
+        "heading_plain": "16 Brain-Boosting Ingredients.",
+        "heading_accent": "Every Dose Disclosed.",
+        "subheading": "No proprietary blends. No hidden dosages. High-ratio extracts for maximum potency."
+      }
+    },
+    "body-support": {
+      "type": "gm-body-support",
+      "blocks": {
+        "block_body_1": {
+          "type": "tab",
+          "settings": {
+            "icon": "🧠",
+            "name": "Cognitive Function",
+            "description": "Ginkgo Biloba (50:1), Bacopa Monnieri (11:1), and Lion's Mane (4:1) work together to enhance cerebral blood flow, stimulate neural growth factor, and consolidate memory pathways."
+          }
+        },
+        "block_body_2": {
+          "type": "tab",
+          "settings": {
+            "icon": "⚡",
+            "name": "Energy & Alertness",
+            "description": "Guarana Seed provides sustained natural caffeine release, while B-Vitamins (B6 at 714% RI, B12 at 20,000% RI) fuel cellular energy production without crashes or jitters."
+          }
+        },
+        "block_body_3": {
+          "type": "tab",
+          "settings": {
+            "icon": "🎯",
+            "name": "Focus & Attention",
+            "description": "L-Tyrosine (100mg) is a direct dopamine precursor that enhances focus under stress. Paired with Choline (100mg) for acetylcholine production - your brain's focus neurotransmitter."
+          }
+        },
+        "block_body_4": {
+          "type": "tab",
+          "settings": {
+            "icon": "🛡️",
+            "name": "Stress Resilience",
+            "description": "Panax Ginseng (20:1 extract) is a clinically-studied adaptogen that helps your brain perform under pressure. Phosphatidylserine (35mg) reduces cortisol and supports stress recovery."
+          }
+        },
+        "block_body_5": {
+          "type": "tab",
+          "settings": {
+            "icon": "📚",
+            "name": "Memory & Recall",
+            "description": "Bacopa Monnieri (11:1 extract, 80mg) is one of the most researched memory herbs. Combined with Sage Leaf (4:1 extract) and Zinc (100% RI) for enhanced retention and recall speed."
+          }
+        },
+        "block_body_6": {
+          "type": "tab",
+          "settings": {
+            "icon": "🌿",
+            "name": "Neuroprotection",
+            "description": "Rosemary (5:1 extract) provides carnosic acid for long-term brain cell protection. Niacin (B3, 32mg) drives NAD+ production for cellular repair and cognitive longevity."
+          }
+        }
+      },
+      "block_order": [
+        "block_body_1",
+        "block_body_2",
+        "block_body_3",
+        "block_body_4",
+        "block_body_5",
+        "block_body_6"
+      ],
+      "settings": {
+        "eyebrow": "COMPREHENSIVE COGNITIVE SUPPORT",
+        "heading": "One capsule. Six brain systems. Every base covered.",
+        "subheading": "Most people patch their brain health together with guesswork. Genius Mind gives your brain everything it needs in one daily serving.",
+        "footer_text": "16 clinically-dosed ingredients across 6 cognitive systems in one daily serving."
+      }
+    },
+    "comparison": {
+      "type": "gm-comparison",
+      "blocks": {
+        "block_comp_1": {
+          "type": "row",
+          "settings": {
+            "name": "Ginkgo Bilobas",
+            "gm_value": "120mg",
+            "gm_note": "50:1 Extract",
+            "gm_has_check": true,
+            "other_value": "60-80mg",
+            "other_note": "Standard powder",
+            "other_has_check": true,
+            "diff": "+50%"
+          }
+        },
+        "block_comp_2": {
+          "type": "row",
+          "settings": {
+            "name": "Bacopa Monnieri",
+            "gm_value": "80mg",
+            "gm_note": "11:1 Extract",
+            "gm_has_check": true,
+            "other_value": "150mg",
+            "other_note": "Standard 1:1 powder",
+            "other_has_check": true,
+            "diff": "11x stronger"
+          }
+        },
+        "block_comp_3": {
+          "type": "row",
+          "settings": {
+            "name": "Panax Ginseng",
+            "gm_value": "100mg",
+            "gm_note": "20:1 Extract",
+            "gm_has_check": true,
+            "other_value": "50-100mg",
+            "other_note": "Standard 4:1 extract",
+            "other_has_check": true,
+            "diff": "5x stronger"
+          }
+        },
+        "block_comp_4": {
+          "type": "row",
+          "settings": {
+            "name": "Lion's Mane",
+            "gm_value": "80mg",
+            "gm_note": "4:1 Extract",
+            "gm_has_check": true,
+            "other_value": "250mg",
+            "other_note": "Standard powder",
+            "other_has_check": true,
+            "diff": "4x stronger"
+          }
+        },
+        "block_comp_5": {
+          "type": "row",
+          "settings": {
+            "name": "L-Tyrosine",
+            "gm_value": "100mg",
+            "gm_note": "Clinical dose",
+            "gm_has_check": true,
+            "other_value": "50-75mg",
+            "other_note": "Sub-clinical",
+            "other_has_check": true,
+            "diff": "+33%"
+          }
+        },
+        "block_comp_6": {
+          "type": "row",
+          "settings": {
+            "name": "Vitamin B12",
+            "gm_value": "500μg",
+            "gm_note": "Methylcobalamin",
+            "gm_has_check": true,
+            "other_value": "10-50μg",
+            "other_note": "Cyanocobalamin",
+            "other_has_check": true,
+            "diff": "+900%"
+          }
+        },
+        "block_comp_7": {
+          "type": "row",
+          "settings": {
+            "name": "Phosphatidylserine",
+            "gm_value": "35mg",
+            "gm_note": "Included",
+            "gm_has_check": true,
+            "other_value": "-",
+            "other_note": "Not included",
+            "other_has_check": false,
+            "diff": "Exclusive"
+          }
+        },
+        "block_comp_8": {
+          "type": "row",
+          "settings": {
+            "name": "Sage Leaf Extract",
+            "gm_value": "75mg",
+            "gm_note": "4:1 Extract",
+            "gm_has_check": true,
+            "other_value": "-",
+            "other_note": "Not included",
+            "other_has_check": false,
+            "diff": "Exclusive"
+          }
+        },
+        "block_comp_9": {
+          "type": "row",
+          "settings": {
+            "name": "Rosemary Extract",
+            "gm_value": "20mg",
+            "gm_note": "5:1 Extract",
+            "gm_has_check": true,
+            "other_value": "-",
+            "other_note": "Not included",
+            "other_has_check": false,
+            "diff": "Exclusive"
+          }
+        },
+        "block_comp_10": {
+          "type": "row",
+          "settings": {
+            "name": "Full Dose Disclosure",
+            "gm_value": "Yes",
+            "gm_note": "Every ingredient listed",
+            "gm_has_check": true,
+            "other_value": "Rarely",
+            "other_note": "Proprietary blends",
+            "other_has_check": false,
+            "diff": ""
+          }
+        }
+      },
+      "block_order": [
+        "block_comp_1",
+        "block_comp_2",
+        "block_comp_3",
+        "block_comp_4",
+        "block_comp_5",
+        "block_comp_6",
+        "block_comp_7",
+        "block_comp_8",
+        "block_comp_9",
+        "block_comp_10"
+      ],
+      "settings": {
+        "eyebrow": "CLINICAL COMPARISON",
+        "heading_plain": "See How Genius Mind",
+        "heading_accent": "Compares",
+        "subheading": "We use high-ratio extracts and clinical dosages where others use standard powders. Here is the difference.",
+        "gm_label": "Genius Mind",
+        "other_label": "Other Nootropics",
+        "disclaimer": "Comparison based on publicly available label data from leading UK nootropic supplements.",
+        "cta_text": "Try Genius Mind Risk-Free"
+      }
+    },
+    "how-it-works": {
+      "type": "gm-how-it-works",
+      "blocks": {
+        "block_hiw_1": {
+          "type": "step",
+          "settings": {
+            "title": "Take 2 Capsules Daily",
+            "description": "Each morning with water, or 1 hour before a demanding task. Consistent daily use delivers the best results."
+          }
+        },
+        "block_hiw_2": {
+          "type": "step",
+          "settings": {
+            "title": "Feel the Difference",
+            "description": "Within the first week, notice cleaner energy and sharper focus. By week 4, memory and recall begin to improve noticeably."
+          }
+        },
+        "block_hiw_3": {
+          "type": "step",
+          "settings": {
+            "title": "Perform at Your Peak",
+            "description": "After 8+ weeks, the full cognitive benefits are in place. Sustained focus, clear thinking, and resilient mental performance."
+          }
+        }
+      },
+      "block_order": [
+        "block_hiw_1",
+        "block_hiw_2",
+        "block_hiw_3"
+      ],
+      "settings": {
+        "eyebrow": "HOW IT WORKS",
+        "heading_plain": "Simple.",
+        "heading_accent": "Effective.",
+        "heading_end": "Daily."
+      }
+    },
+    "faq": {
+      "type": "gm-faq",
+      "blocks": {
+        "block_faq_1": {
+          "type": "gm-faq",
+          "settings": {
+            "question": "How long does it take to feel the effects?",
+            "answer": "Most customers notice improved focus and energy within the first week. The full cognitive benefits - including memory improvement and sustained mental clarity - typically develop over 4-8 weeks of consistent daily use as the adaptogenic ingredients build up in your system."
+          }
+        },
+        "block_faq_2": {
+          "type": "gm-faq",
+          "settings": {
+            "question": "Is it safe to take every day?",
+            "answer": "Yes. Genius Mind is formulated with naturally-sourced ingredients at clinically researched dosages. It contains no artificial stimulants or habit-forming compounds. It is manufactured in a GMP-certified UK facility and is suitable for long-term daily use."
+          }
+        },
+        "block_faq_3": {
+          "type": "gm-faq",
+          "settings": {
+            "question": "What makes Genius Mind different from other nootropics?",
+            "answer": "Three things: 1) We use high-ratio extracts (50:1 Ginkgo, 11:1 Bacopa, 20:1 Ginseng) for maximum potency. 2) We disclose every ingredient and dosage - no proprietary blends. 3) We include 16 synergistic ingredients that work together, not just one or two headline ingredients."
+          }
+        },
+        "block_faq_4": {
+          "type": "gm-faq",
+          "settings": {
+            "question": "Can I take it with other supplements or medication?",
+            "answer": "Genius Mind is compatible with most supplements. However, if you are taking prescription medication (especially blood thinners, antidepressants, or blood pressure medication), please consult your GP before starting. The Ginkgo Biloba and Ginseng may interact with certain medications."
+          }
+        },
+        "block_faq_5": {
+          "type": "gm-faq",
+          "settings": {
+            "question": "How does the 90-day money-back guarantee work?",
+            "answer": "Simple: try Genius Mind for up to 90 days. If you're not completely satisfied, email us at hello@justfloow.com and we'll process a full refund. No questions asked, no returns required. We're that confident in the formula."
+          }
+        },
+        "block_faq_6": {
+          "type": "gm-faq",
+          "settings": {
+            "question": "Is it vegan and allergen-free?",
+            "answer": "Yes. Genius Mind uses vegan HPMC capsules. It is gluten-free, non-GMO, and manufactured in the UK. It does contain soy (from Phosphatidylserine). It is free from dairy, wheat, nuts, eggs, and shellfish."
+          }
+        }
+      },
+      "block_order": [
+        "block_faq_1",
+        "block_faq_2",
+        "block_faq_3",
+        "block_faq_4",
+        "block_faq_5",
+        "block_faq_6"
+      ],
+      "settings": {
+        "eyebrow": "FREQUENTLY ASKED",
+        "heading_plain": "Got Questions?",
+        "heading_accent": "We've Got Answers."
+      }
+    },
+    "guarantee": {
+      "type": "gm-guarantee",
+      "blocks": {
+        "block_guarantee_1": {
+          "type": "badge",
+          "settings": {
+            "text": "90-day guarantee"
+          }
+        },
+        "block_guarantee_2": {
+          "type": "badge",
+          "settings": {
+            "text": "Free UK shipping over £40"
+          }
+        },
+        "block_guarantee_3": {
+          "type": "badge",
+          "settings": {
+            "text": "Same-day dispatch"
+          }
+        },
+        "block_guarantee_4": {
+          "type": "badge",
+          "settings": {
+            "text": "Cancel anytime"
+          }
+        },
+        "block_guarantee_5": {
+          "type": "badge",
+          "settings": {
+            "text": "UK Made"
+          }
+        }
+      },
+      "block_order": [
+        "block_guarantee_1",
+        "block_guarantee_2",
+        "block_guarantee_3",
+        "block_guarantee_4",
+        "block_guarantee_5"
+      ],
+      "settings": {
+        "shield_icon": "🛡️",
+        "eyebrow": "OUR PROMISE",
+        "hero_text": "Risk-Free",
+        "heading": "Feel the difference, or get your money back.",
+        "body": "Over 100,000 customers. 4.6/5 average rating. We're confident enough to bet on your experience - try Genius Mind for 90 days, completely risk-free.",
+        "cta_text": "Try Genius Mind Risk-Free"
+      }
+    },
+    "footer": {
+      "type": "gm-footer",
+      "blocks": {
+        "block_footer_1": {
+          "type": "link",
+          "settings": {
+            "label": "Shop",
+            "url": "https://justfloow.com/collections/all"
+          }
+        },
+        "block_footer_2": {
+          "type": "link",
+          "settings": {
+            "label": "About",
+            "url": "https://justfloow.com/pages/about"
+          }
+        },
+        "block_footer_3": {
+          "type": "link",
+          "settings": {
+            "label": "Contact",
+            "url": "https://justfloow.com/pages/contact-us"
+          }
+        },
+        "block_footer_4": {
+          "type": "link",
+          "settings": {
+            "label": "Privacy",
+            "url": "https://justfloow.com/policies/privacy-policy"
+          }
+        },
+        "block_footer_5": {
+          "type": "link",
+          "settings": {
+            "label": "Terms",
+            "url": "https://justfloow.com/policies/terms-of-service"
+          }
+        }
+      },
+      "block_order": [
+        "block_footer_1",
+        "block_footer_2",
+        "block_footer_3",
+        "block_footer_4",
+        "block_footer_5"
+      ],
+      "settings": {
+        "logo_first": "Just",
+        "logo_second": "Floow",
+        "copyright": "© 2026 JustFloow. All rights reserved.<br>*These statements have not been evaluated by the MHRA. This product is not intended to diagnose, treat, cure or prevent any disease."
+      }
+    },
+    "disclaimer": {
+      "type": "gm-disclaimer",
+      "settings": {
+        "text": "*Individual results may vary. Genius Mind is a food supplement and should not replace a varied, balanced diet and healthy lifestyle."
+      }
+    },
+    "sticky-bar": {
+      "type": "gm-sticky-bar",
+      "settings": {
+        "title": "Genius Mind - Nootropic Brain Supplement",
+        "subtitle": "16 brain-boosting ingredients - 90-day guarantee",
+        "price": "From £0.67",
+        "price_sub": "per day (90-day supply)",
+        "cta_text": "Shop Now – From £0.67/day"
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header",
+    "offer-bar",
+    "hero",
+    "trust-bar",
+    "benefits",
+    "animated-stats",
+    "social-proof",
+    "reviews",
+    "ingredients",
+    "body-support",
+    "comparison",
+    "how-it-works",
+    "faq",
+    "guarantee",
+    "footer",
+    "disclaimer",
+    "sticky-bar"
+  ]
+}

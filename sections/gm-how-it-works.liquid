@@ -1,0 +1,85 @@
+<section class="how-it-works section">
+  <div class="container">
+    <div class="text-center animate-in">
+      <span class="eyebrow accent-text" style="display:block;margin-bottom:16px">{{ section.settings.eyebrow }}</span>
+      <h2 class="heading-lg">{{ section.settings.heading_plain }} <span class="accent-text">{{ section.settings.heading_accent }}</span> {{ section.settings.heading_end }}</h2>
+    </div>
+    <div class="how-it-works__steps animate-in">
+      {% for block in section.blocks %}
+        <div class="step-card">
+          {% if block.settings.image != blank %}
+            <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title }}" class="step-card__image" style="width:100%;border-radius:var(--radius-lg)" loading="lazy" />
+          {% else %}
+            {% assign step_img = 'step-' | append: forloop.index | append: '.png' %}
+            <img src="{{ step_img | asset_url }}" alt="{{ block.settings.title }}" class="step-card__image" style="width:100%;border-radius:var(--radius-lg)" loading="lazy" />
+          {% endif %}
+          <div class="step-card__number">{{ forloop.index }}</div>
+          <h3 class="step-card__title">{{ block.settings.title }}</h3>
+          <p class="step-card__desc">{{ block.settings.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GM How It Works",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "HOW IT WORKS"
+    },
+    {
+      "type": "text",
+      "id": "heading_plain",
+      "label": "Heading (plain)",
+      "default": "Simple."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading (accent)",
+      "default": "Effective."
+    },
+    {
+      "type": "text",
+      "id": "heading_end",
+      "label": "Heading (end)",
+      "default": "Daily."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Take 2 Capsules Daily"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Each morning with water, or 1 hour before a demanding task. Consistent daily use delivers the best results."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM How It Works"
+    }
+  ]
+}
+{% endschema %}

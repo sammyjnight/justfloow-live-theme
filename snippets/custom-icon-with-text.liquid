@@ -1,0 +1,11 @@
+<div class="icon-text-block">
+        {% if block.settings.icon_image %}
+          <img 
+            src="{{ block.settings.icon_image | img_url: 'medium' }}" 
+            alt="Icon" 
+            style="width: {{ section.settings.icon_size }}px; height: {{ section.settings.icon_size }}px;" 
+            class="icon-image"
+          />
+        {% endif %}
+        <p class="icon-text">{{ block.settings.icon_text }}</p>
+      </div>

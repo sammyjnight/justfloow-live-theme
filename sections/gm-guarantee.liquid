@@ -1,0 +1,80 @@
+<section class="guarantee noise">
+  <div class="container" style="max-width:700px">
+    <div class="guarantee__shield">{{ section.settings.shield_icon }}</div>
+    <span class="eyebrow" style="color:var(--brand-accent);opacity:0.75;display:block;margin-bottom:20px">{{ section.settings.eyebrow }}</span>
+    <div class="guarantee__hero-text">{{ section.settings.hero_text }}</div>
+    <h2 class="heading-md" style="color:rgba(255,255,255,0.9);margin-bottom:24px">{{ section.settings.heading }}</h2>
+    <p class="body-lg" style="color:rgba(255,255,255,0.5);max-width:500px;margin:0 auto 36px">{{ section.settings.body }}</p>
+    <div class="guarantee__badges">
+      {% for block in section.blocks %}
+        <span class="guarantee__badge"><span class="guarantee__badge-check">&#10003;</span> {{ block.settings.text }}</span>
+      {% endfor %}
+    </div>
+    <div style="margin-top:40px">
+      <a href="{{ settings.product_url }}" class="btn btn--primary">{{ section.settings.cta_text }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GM Guarantee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "shield_icon",
+      "label": "Shield Icon",
+      "default": "\ud83d\udee1\ufe0f"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "OUR PROMISE"
+    },
+    {
+      "type": "text",
+      "id": "hero_text",
+      "label": "Hero Text",
+      "default": "Risk-Free"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Feel the difference, or get your money back."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Over 100,000 customers. 4.6/5 average rating. We're confident enough to bet on your experience - try Genius Mind for 90 days, completely risk-free."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Text",
+      "default": "Try Genius Mind Risk-Free"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Badge Text",
+          "default": "90-day guarantee"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Guarantee"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,110 @@
+<section id="ingredients" class="ingredients section section--warm">
+  <div class="container">
+    <div class="text-center animate-in" style="margin-bottom:48px">
+      <span class="eyebrow accent-text" style="display:block;margin-bottom:16px">{{ section.settings.eyebrow }}</span>
+      <h2 class="heading-lg">{{ section.settings.heading_plain }} <span class="accent-text">{{ section.settings.heading_accent }}</span></h2>
+      <p class="body-lg" style="color:var(--text-secondary);max-width:600px;margin:16px auto 0">{{ section.settings.subheading }}</p>
+    </div>
+    <div class="ingredients__table animate-in">
+      <div class="ingredients__row ingredients__row--header">
+        <div>Ingredient</div>
+        <div>Per Serving</div>
+        <div>Benefit</div>
+      </div>
+      {% for block in section.blocks %}
+        <div class="ingredients__row">
+          <div class="ingredients__name">
+            <div class="ing-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="{{ block.settings.svg_path }}" />
+              </svg>
+            </div>
+            <div>
+              {{ block.settings.name }}
+              {% if block.settings.extract != blank %}
+                <div class="ingredients__extract">{{ block.settings.extract }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="ingredients__dose">{{ block.settings.dose }}</div>
+          <div class="ingredients__benefit">{{ block.settings.benefit }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GM Ingredients",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FULL TRANSPARENCY"
+    },
+    {
+      "type": "text",
+      "id": "heading_plain",
+      "label": "Heading (plain)",
+      "default": "16 Brain-Boosting Ingredients."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading (accent)",
+      "default": "Every Dose Disclosed."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "No proprietary blends. No hidden dosages. High-ratio extracts for maximum potency."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Ginkgo Biloba"
+        },
+        {
+          "type": "text",
+          "id": "extract",
+          "label": "Extract Type",
+          "default": "50:1 Extract"
+        },
+        {
+          "type": "text",
+          "id": "dose",
+          "label": "Dose",
+          "default": "120mg"
+        },
+        {
+          "type": "text",
+          "id": "benefit",
+          "label": "Benefit",
+          "default": "Cerebral blood flow & oxygen delivery to brain"
+        },
+        {
+          "type": "text",
+          "id": "svg_path",
+          "label": "SVG Icon Path",
+          "default": "M12 2a7 7 0 0 0-4.6 12.3A3 3 0 0 0 6 17v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1a3 3 0 0 0-1.4-2.7A7 7 0 0 0 12 2m-1 14h2m-3 2h4"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Ingredients"
+    }
+  ]
+}
+{% endschema %}

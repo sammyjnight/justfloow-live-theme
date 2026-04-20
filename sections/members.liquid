@@ -1,0 +1,325 @@
+<style>
+   
+/* .members_col.slick-slide {
+    min-height: 345px;
+} */
+   #members--{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    margin:auto;
+    padding-top:{{ section.settings.padding_top_desktop }}px;
+    padding-bottom:{{ section.settings.padding_bottom_desktop }}px;
+    margin-top:{{ section.settings.margin_top_desktop }}px;
+    margin-bottom:{{ section.settings.margin_bottom_desktop }}px;
+  }
+    #members--{{ section.id }}  .slick-dots li button:before{
+      background-color:{{ section.settings.clr-svg }};
+      }
+    #members--{{ section.id }}  .image-banner__author  path{
+        fill: {{ section.settings.clr-svg }};
+  }
+  #members--{{ section.id }}   .members_head span{
+    color:{{ section.settings.clr-svg }};
+  }
+ @media screen and (min-width: 1050px) {
+   .members_head {
+    width: calc(100% - 90px);
+}
+ }
+@media screen and (max-width: 650px) {
+    #members--{{ section.id }} {
+      padding-top:{{ section.settings.padding_top_mobile }}px !important;
+      padding-bottom:{{ section.settings.padding_bottom_mobile }}px !important;
+      margin-top:{{ section.settings.margin_top_mobile }}px !important;
+      margin-bottom:{{ section.settings.margin_bottom_mobile }}px !important;
+    }
+    }
+.members_col-content-text .image-banner__caption {
+    letter-spacing: normal;
+    line-height: 1.3;
+    margin: 0;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: -0.4px;
+    color: var(--Black-900, #121212);
+}
+  .slick-slide .members_col-content-text {
+    padding-top: 15px;
+}
+</style>
+<section class="members  gradient color-{{ section.settings.section_color_scheme }}" id="members--{{ section.id }}">
+<div class="page-width">
+    <div class="members_head">
+       <h2
+        class="rich-text__heading rte inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+        {{ section.shopify_attributes }}
+         style="margin: 0;max-width: 750px;line-height: calc(1 + .1 / max(1, var(--font-heading-scale))) "
+      >
+        {{ section.settings.heading }}
+      </h2>
+    </div>
+    <div class="members_inner  {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %} ">
+      {%- for block in section.blocks -%}
+         {% render 'members-card', block: block %}
+     {%- endfor -%}
+    </div>
+</div>
+</section>
+<script type="text/javascript">
+        $(document).on('ready', function() {
+          $(".members_inner").slick({
+            infinite: true,
+            slidesToShow: 3,
+            slidesToScroll: 1,
+            dots:true,
+            fade:false,
+            arrows:true,
+            adaptiveHeight: false,
+             responsive: [
+              {
+                breakpoint: 1099,
+                settings: {
+                  slidesToShow: 2,
+                  slidesToScroll: 1,
+                  infinite: true,
+                }
+              },
+              {
+                breakpoint: 600,
+                settings: {
+                  dots:false,
+                  slidesToShow: 1,
+                  slidesToScroll: 1
+                }
+              }
+            ]
+          });
+          
+        });
+      </script>  
+{% schema %}
+  {
+    "name": "Members Testimonial",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "t:sections.rich-text.blocks.heading.settings.heading.default",
+          "label": "t:sections.rich-text.blocks.heading.settings.heading.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h2",
+              "label": "t:sections.all.heading_size.options__1.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.all.heading_size.options__2.label"
+            },
+            {
+              "value": "h0",
+              "label": "t:sections.all.heading_size.options__3.label"
+            },
+            {
+              "value": "hxl",
+              "label": "t:sections.all.heading_size.options__4.label"
+            },
+            {
+              "value": "hxxl",
+              "label": "t:sections.all.heading_size.options__5.label"
+            }
+          ],
+          "default": "h1",
+          "label": "t:sections.all.heading_size.label"
+        },
+      {
+        "type": "color_scheme",
+        "id": "section_color_scheme",
+        "label": "t:sections.all.colors.label",
+        "default": "scheme-1"
+      },
+         {
+          "type": "color",
+          "id": "clr-svg",
+          "label": "Ratings and Dots Color",
+          "default": "#000"
+        },
+       {
+      "type":"header",
+      "content":"Section Spacing Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Top Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom Mobile",
+      "default": 0
+     },
+     {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Top Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Bottom Mobile",
+      "default": 0
+    }
+    ],
+  "blocks": [
+    {
+      "type": "image_block",
+      "name": "Members Details",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "default": "Mandy A.",
+          "label": "Member Name"
+        },
+       
+        {
+          "type": "text",
+          "id": "caption",
+          "default": "With a blend of Lions Mane",
+          "label": "Caption"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            {
+              "value": "subtitle",
+              "label": "Subtitle"
+            },
+            {
+              "value": "caption-with-letter-spacing",
+              "label": "Caption with Letter Spacing"
+            }
+          ],
+          "default": "caption-with-letter-spacing",
+          "label": "Text Style"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            }
+          ],
+          "default": "medium",
+          "label": "Text Size"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>“I’ve been taking Genius Mind since 2012 because it’s the simplest, most straightforward way for me to get my basis of important vitamins, minerals, and other high-quality ingredients like bacterial cultures and botanicals.”</p>",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "text_style2",
+          "options": [
+            {
+              "value": "body",
+              "label": "Body"
+            },
+            {
+              "value": "subtitle",
+              "label": "Subtitle"
+            }
+          ],
+          "default": "body",
+          "label": "Text Style 2"
+        }
+      ]
+    }
+  ],
+    "presets": [
+      {
+         "name": "Members Testimonial",
+        "category": "Review",
+      }
+    ]
+  }
+{% endschema %}

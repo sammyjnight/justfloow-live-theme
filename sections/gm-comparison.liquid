@@ -1,0 +1,198 @@
+<section class="comparison section">
+  <div class="container">
+    <div class="text-center animate-in" style="margin-bottom:48px">
+      <span class="eyebrow accent-text" style="display:block;margin-bottom:16px">{{ section.settings.eyebrow }}</span>
+      <h2 class="heading-lg">{{ section.settings.heading_plain }} <span class="accent-text">{{ section.settings.heading_accent }}</span></h2>
+      <p class="body-lg" style="color:var(--text-secondary);max-width:600px;margin:16px auto 0">{{ section.settings.subheading }}</p>
+    </div>
+
+    <div class="comp-table animate-in">
+      <div class="comp-table__header">
+        <div class="comp-table__col comp-table__col--ingredient">
+          <span class="comp-table__heading">Ingredient</span>
+        </div>
+        <div class="comp-table__col comp-table__col--gm">
+          {% if section.settings.gm_image != blank %}
+            <img src="{{ section.settings.gm_image | image_url: width: 200 }}" alt="Genius Mind" class="comp-table__product-img" style="width:100px;height:120px;object-fit:contain;border-radius:8px" />
+          {% else %}
+            <img src="{{ 'gm-logo-edited.png' | asset_url }}" alt="Genius Mind" class="comp-table__product-img" style="width:100px;height:120px;object-fit:contain;border-radius:8px" />
+          {% endif %}
+          <span class="comp-table__heading">{{ section.settings.gm_label }}</span>
+        </div>
+        <div class="comp-table__col comp-table__col--other">
+          {% if section.settings.other_image != blank %}
+            <img src="{{ section.settings.other_image | image_url: width: 200 }}" alt="Other Nootropics" style="width:100px;height:120px;object-fit:contain;border-radius:8px" />
+          {% else %}
+            <img src="{{ 'other-nootropics.png' | asset_url }}" alt="Other Nootropics" style="width:100px;height:120px;object-fit:contain;border-radius:8px" />
+          {% endif %}
+          <span class="comp-table__heading comp-table__heading--muted">{{ section.settings.other_label }}</span>
+        </div>
+      </div>
+
+      {% for block in section.blocks %}
+        <div class="comp-table__row{% cycle '', ' comp-table__row--alt' %}">
+          <div class="comp-table__col comp-table__col--ingredient">
+            <span class="comp-table__ingredient-name">{{ block.settings.name }}</span>
+          </div>
+          <div class="comp-table__col comp-table__col--gm">
+            <span class="comp-table__check{% unless block.settings.gm_has_check %} comp-table__check--no{% endunless %}">
+              {% if block.settings.gm_has_check %}&#10003;{% else %}&#10007;{% endif %}
+            </span>
+            <div>
+              <span class="comp-table__value">{{ block.settings.gm_value }}</span>
+              {% if block.settings.gm_note != blank %}
+                <span class="comp-table__note">{{ block.settings.gm_note }}</span>
+              {% endif %}
+              {% if block.settings.diff != blank %}
+                <span class="comp-table__diff">{{ block.settings.diff }}</span>
+              {% endif %}
+            </div>
+          </div>
+          <div class="comp-table__col comp-table__col--other">
+            <span class="comp-table__check{% if block.settings.other_has_check %} comp-table__check--other{% else %} comp-table__check--no{% endif %}">
+              {% if block.settings.other_has_check %}&#10003;{% else %}&#10007;{% endif %}
+            </span>
+            <div>
+              <span class="comp-table__value comp-table__value--muted">{{ block.settings.other_value }}</span>
+              {% if block.settings.other_note != blank %}
+                <span class="comp-table__note">{{ block.settings.other_note }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center animate-in" style="margin-top:32px">
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:24px">{{ section.settings.disclaimer }}</p>
+      <a href="{{ settings.product_url }}" class="btn btn--primary">{{ section.settings.cta_text }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GM Comparison",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "CLINICAL COMPARISON"
+    },
+    {
+      "type": "text",
+      "id": "heading_plain",
+      "label": "Heading (plain)",
+      "default": "See How Genius Mind"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading (accent)",
+      "default": "Compares"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "We use high-ratio extracts and clinical dosages where others use standard powders. Here is the difference."
+    },
+    {
+      "type": "text",
+      "id": "gm_label",
+      "label": "GM Column Label",
+      "default": "Genius Mind"
+    },
+    {
+      "type": "image_picker",
+      "id": "gm_image",
+      "label": "GM Product Image"
+    },
+    {
+      "type": "text",
+      "id": "other_label",
+      "label": "Other Column Label",
+      "default": "Other Nootropics"
+    },
+    {
+      "type": "image_picker",
+      "id": "other_image",
+      "label": "Other Product Image"
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Disclaimer",
+      "default": "Comparison based on publicly available label data from leading UK nootropic supplements."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Text",
+      "default": "Try Genius Mind Risk-Free"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Comparison Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Ingredient Name",
+          "default": "Ginkgo Biloba"
+        },
+        {
+          "type": "text",
+          "id": "gm_value",
+          "label": "GM Value",
+          "default": "120mg"
+        },
+        {
+          "type": "text",
+          "id": "gm_note",
+          "label": "GM Note",
+          "default": "50:1 Extract"
+        },
+        {
+          "type": "checkbox",
+          "id": "gm_has_check",
+          "label": "GM Has Check",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "other_value",
+          "label": "Other Value",
+          "default": "60-80mg"
+        },
+        {
+          "type": "text",
+          "id": "other_note",
+          "label": "Other Note",
+          "default": "Standard powder"
+        },
+        {
+          "type": "checkbox",
+          "id": "other_has_check",
+          "label": "Other Has Check",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "diff",
+          "label": "Difference Badge",
+          "default": "+50%"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Comparison"
+    }
+  ]
+}
+{% endschema %}

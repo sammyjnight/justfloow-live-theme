@@ -1,0 +1,112 @@
+<section id="reviews" class="reviews section">
+  <div class="container">
+    <div class="reviews__header animate-in">
+      <div class="reviews__trustpilot-badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="#00B67A"/></svg>
+        <span class="reviews__trustpilot-text">Trustpilot</span>
+      </div>
+      <h2 class="heading-lg" style="margin-bottom:8px">{{ section.settings.heading_plain }} <span class="accent-text">{{ section.settings.heading_accent }}</span></h2>
+      <p class="body-lg" style="color:var(--text-secondary);max-width:600px;margin:0 auto">{{ section.settings.subheading }}</p>
+    </div>
+    <div class="reviews__grid animate-in">
+      {% for block in section.blocks %}
+        <div class="review-card{% if block.settings.featured %} review-card--featured{% endif %}">
+          <div class="review-card__tp-header">
+            <div class="review-card__tp-stars">
+              <span class="review-card__tp-star">&#9733;</span>
+              <span class="review-card__tp-star">&#9733;</span>
+              <span class="review-card__tp-star">&#9733;</span>
+              <span class="review-card__tp-star">&#9733;</span>
+              <span class="review-card__tp-star">&#9733;</span>
+            </div>
+            <span class="review-card__tp-verified">Verified</span>
+          </div>
+          <div class="review-card__tag">{{ block.settings.tag }}</div>
+          <p class="review-card__text">&ldquo;{{ block.settings.text }}&rdquo;</p>
+          <div class="review-card__author">
+            <div class="review-card__avatar">{{ block.settings.initials }}</div>
+            <div>
+              <div class="review-card__name">{{ block.settings.name }}</div>
+              <div class="review-card__tp-date">{{ block.settings.date }}</div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GM Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_plain",
+      "label": "Heading (plain)",
+      "default": "Real People."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading (accent)",
+      "default": "Real Results."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Don't just take our word for it - hear from thousands of Genius Mind customers."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "James T."
+        },
+        {
+          "type": "text",
+          "id": "initials",
+          "label": "Initials",
+          "default": "JT"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "default": "GAME CHANGER"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review Text",
+          "default": "I've been taking Genius Mind for 3 months now and the difference is night and day."
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured?",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Review Date",
+          "default": "2 weeks ago"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Reviews"
+    }
+  ]
+}
+{% endschema %}

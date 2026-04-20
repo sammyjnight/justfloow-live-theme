@@ -1,0 +1,59 @@
+<div class="sticky-bar" id="sticky-bar">
+  <div class="sticky-bar__inner">
+    <div class="sticky-bar__info">
+      <div>
+        <div class="sticky-bar__title">{{ section.settings.title }}</div>
+        <div class="sticky-bar__price-sub">{{ section.settings.subtitle }}</div>
+      </div>
+      <div>
+        <div class="sticky-bar__price">{{ section.settings.price }}</div>
+        <div class="sticky-bar__price-sub">{{ section.settings.price_sub }}</div>
+      </div>
+    </div>
+    <a href="{{ settings.product_url }}" class="btn btn--primary">{{ section.settings.cta_text }}</a>
+  </div>
+</div>
+{{ 'genius-mind-lander.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name": "GM Sticky Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Genius Mind - Nootropic Brain Supplement"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "16 brain-boosting ingredients - 90-day guarantee"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Price",
+      "default": "From \u00a30.67"
+    },
+    {
+      "type": "text",
+      "id": "price_sub",
+      "label": "Price Subtext",
+      "default": "per day (90-day supply)"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Text",
+      "default": "Shop Now \u2013 From \u00a30.67/day"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Sticky Bar"
+    }
+  ]
+}
+{% endschema %}

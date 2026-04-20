@@ -1,0 +1,205 @@
+{% schema %}
+{
+  "name": "Brads Logo",
+   "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section Background color",
+      "default": "#FFFFFF"
+    },
+     {
+        "type": "checkbox",
+        "id": "hr",
+        "default": false,
+        "label": "Seprator"
+      },
+    {
+      "type":"header",
+      "content":"Section Spacing Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Top Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom Mobile",
+      "default": 0
+     },
+     {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Top Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Bottom Mobile",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo_block",
+      "name": "Logo Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_image",
+          "label": "Logo Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brads Logo",
+      "category": "Custom"
+    }
+  ],
+  "max_blocks": 6
+}
+{% endschema %}
+
+<div class="logo-section" id="logo-section-{{ section.id }}">
+   <div class="page-width">
+  <div class="logo-row {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"{% if section.settings.hr %} style="border-bottom: 1px solid #CBCBCB;border-top: 1px solid #CBCBCB; padding: 50px 0 ;" {% endif %}>
+    {% for block in section.blocks %}
+      <div class="logo-block">
+        {% if block.settings.logo_image %}
+          <img 
+            src="{{ block.settings.logo_image | img_url: 'medium' }}" 
+            alt="Logo" 
+            class="logo-image"
+          />
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+  </div>
+
+<style>
+  .logo-section {
+    display: block;
+  }
+ #logo-section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    margin:auto;
+    padding-top:{{ section.settings.padding_top_desktop }}px;
+    padding-bottom:{{ section.settings.padding_bottom_desktop }}px;
+    margin-top:{{ section.settings.margin_top_desktop }}px;
+    margin-bottom:{{ section.settings.margin_bottom_desktop }}px;
+  }
+  .logo-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 30px;
+}
+
+  .logo-block {
+    display: flex;
+    text-align: center;
+    align-items: center;
+  }
+
+  .logo-image {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 80px; /* Restricts the logo height for uniformity */
+    object-fit: contain; /* Keeps logo aspect ratio intact */
+  }
+ @media screen and (min-width: 990px) {
+  .logo-row {
+    justify-content: center;
+    gap: 60px;
+    row-gap:30px;
+    flex-wrap: nowrap;
+ }
+}
+ @media screen and (min-width: 651px) and (max-width: 989px) {
+    .logo-row {
+      gap: 30px;
+      flex-wrap: nowrap;
+   }
+ }
+  @media screen and (max-width: 650px) {
+    #logo-section-{{ section.id }} {
+      padding-top:{{ section.settings.padding_top_mobile }}px !important;
+      padding-bottom:{{ section.settings.padding_bottom_mobile }}px !important;
+      margin-top:{{ section.settings.margin_top_mobile }}px !important;
+      margin-bottom:{{ section.settings.margin_bottom_mobile }}px !important;
+    }
+    .logo-row {
+    justify-content: space-between ;
+    gap: 30px;
+}
+    .logo-block {
+    width: 40%;
+}
+    }
+</style>

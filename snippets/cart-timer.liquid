@@ -1,0 +1,104 @@
+ <style>
+  .timer-cart {
+    color: black;
+    background: rgb(80 255 194 / 22%);
+    display: block;
+    padding: 8px 8px;
+    font-size: 12px;
+    font-weight: 400;
+    border-radius: 5px;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 0px;
+    margin-right: 15px;
+    margin-left: 15px;
+    font-family: 'Figtree';
+    {% comment %} display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:2px {% endcomment %}
+}
+ .timer-cart .path {
+    stroke: #00a5d270;
+}
+  </style>
+    <div id="timer-cart" class="timer-cart">
+     <span style=" max-width: 265px; display: block; margin: 0 auto; ">
+      Our stock is very limited, we can only reserve your products for
+      <span id="timer"style="display: inline-block;min-width:35px;height: 14px;font-weight: bold;">
+        <div class="" style="width: 12px;height: 12px;display: block;margin-left: 2px;">
+          <svg xmlns="http://www.w3.org/2000/svg" class="spinner" viewBox="0 0 66 66"><circle stroke-width="6" cx="33" cy="33" r="30" fill="none" class="path"></circle></svg>
+        </div>
+      </span>
+      minutes
+      </span>
+    </div>
+ 
+<script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.1/dist/js.cookie.min.js"></script>
+<script>
+  const countdownDuration = 10 * 60 * {{ settings.time }}00; // 10 minutes in milliseconds
+  const cookieName = 'timerCart';
+  let timerInterval;
+
+  function updateTimerDisplay(timeLeft) {
+    const timer = document.getElementById('timer');
+    if (timer) {
+      const minutes = Math.floor(timeLeft / 60000);
+      const seconds = Math.floor((timeLeft % 60000) / 1000);
+      timer.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+
+    // Set new end time and store in cookie
+    let endTime = Date.now() + countdownDuration;
+    Cookies.set(cookieName, endTime, { expires: 1 });
+
+    // Update every second
+    timerInterval = setInterval(() => {
+      const currentTime = Date.now();
+      let timeLeft = endTime - currentTime;
+
+      // When timer hits 0 or less → restart immediately
+      if (timeLeft <= 0) {
+        endTime = Date.now() + countdownDuration;
+        Cookies.set(cookieName, endTime, { expires: 1 });
+        timeLeft = countdownDuration;
+      }
+
+      updateTimerDisplay(timeLeft);
+    }, 1000);
+  }
+
+  function resumeTimer() {
+    clearInterval(timerInterval);
+    const savedEndTime = Cookies.get(cookieName);
+
+    if (savedEndTime) {
+      const parsedEndTime = parseInt(savedEndTime);
+      let timeLeft = parsedEndTime - Date.now();
+
+      if (timeLeft > 0) {
+        timerInterval = setInterval(() => {
+          const currentTime = Date.now();
+          timeLeft = parsedEndTime - currentTime;
+
+          if (timeLeft <= 0) {
+            // Restart immediately when it hits 0
+            startTimer();
+          } else {
+            updateTimerDisplay(timeLeft);
+          }
+        }, 1000);
+      } else {
+        startTimer();
+      }
+    } else {
+      startTimer();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', resumeTimer);
+</script>

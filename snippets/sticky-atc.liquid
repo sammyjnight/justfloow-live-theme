@@ -1,0 +1,449 @@
+ <!-- ================= STICKY ADD TO CART ================= -->
+<div id="sticky-atc" class="sticky-atc">
+  <div class="page-width">
+    <div class="sticky-radio">
+    <label class="subscription-badge">
+      <input type="radio" name="sticky_purchase" value="subscription" checked>
+      <span>Subscribe & Save</span>
+      <strong class="price" data-price-type="sub"></strong>
+    </label>
+    <label>
+      <input type="radio" name="sticky_purchase" value="onetime" >
+      <span>One-time</span>
+      <strong class="price" data-price-type="onetime"></strong>
+    </label>
+  </div>
+
+  <!-- 🔥 MOVE THIS HERE -->
+
+  <div class="sticky-inner">
+     <div class="custom-sub-freq-wrapper" style="display:none;margin: 0;" >
+    <p class="custom-sub-freq-title">Delivered Every</p>
+
+    <select id="sticky-sub-freq" class="custom-sub-freq">
+      {% for plan in product.variants.first.selling_plan_allocations %}
+        <option
+          value="{{ plan.selling_plan.id }}"
+          data-save-price="{{ plan.price | money }}"
+          data-save-compare-price="{{ plan.compare_at_price | money }}"
+        >
+          {{ plan.selling_plan.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+    <!-- LEFT -->
+    <div class="sticky-left">
+
+      <!-- RADIO OPTIONS -->
+     
+
+      <!-- VARIANT SELECT -->
+      <select id="sticky-variant">
+        {% for variant in product.variants %}
+          <option
+            value="{{ variant.id }}"
+            data-price="{{ variant.price | money }}"
+            data-compare="{{ variant.compare_at_price | money }}"
+            {% if variant.selling_plan_allocations.size > 0 %}
+              data-sub-price="{{ variant.selling_plan_allocations[0].price | money }}"
+              data-selling-plan="{{ variant.selling_plan_allocations[0].selling_plan.id }}"
+            {% endif %}
+          >
+            {{ variant.title }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- RIGHT -->
+   <button id="stickyAdd" class="sticky-btn" 
+      {% unless product.available %} disabled style="cursor: not-allowed;" {% endunless %}>
+      {% if product.available %}
+        Add to basket
+      {% else %}
+        Sold Out
+      {% endif %}
+    </button>
+  </div>
+</div>
+  </div>
+
+<!-- ================= STYLES ================= -->
+<style>
+  /* Most Popular Badge */
+.sticky-radio label.subscription-badge {
+  position: relative;
+}
+.sticky-atc .custom-sub-freq {
+    border: 1px solid #63bbcd;
+    box-shadow: none;
+    padding: 13px 5px;
+    border-radius: 6px;
+}
+.sticky-radio label.subscription-badge::before {
+  content: "Most Popular";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff4c3b;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.sticky-atc {
+  position: fixed;
+  bottom: -160px;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-top: 1px solid #e5e5e5;
+  box-shadow: 0 -6px 18px rgba(0,0,0,.08);
+  z-index: 99;
+  transition: .35s ease;
+  font-family: figtree;
+  padding: 12px 0;
+}
+
+.sticky-atc.show {
+  bottom: 0;
+}
+
+.sticky-inner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.sticky-left {
+  flex: 2;
+}
+
+.sticky-radio {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 8px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.sticky-radio label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sticky-radio .price{
+   font-size: 13px;
+  font-weight: 700;
+}
+
+#sticky-variant {
+    width: 100%;
+    padding: 13px;
+    border-radius: 6px;
+    border: 1px solid #63bbcd;
+    border-radius: 6px;
+    outline: 0;
+    box-shadow: none;
+}
+
+.sticky-btn {
+    padding: 15px 0;
+    background: #038901;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    border-radius: 8rem;
+    cursor: pointer;
+    flex: 1.5;
+    text-transform: uppercase;
+    font-family: figtree;
+}
+/* ===== RADIO WRAPPER ===== */
+.sticky-radio label {
+  position: relative;
+  border: 2px solid #d1d1d1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: all .25s ease;
+  cursor: pointer;
+}
+
+/* Hide default radio */
+.sticky-radio input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Checked state → border */
+.sticky-radio input[type="radio"]:checked + span,
+.sticky-radio input[type="radio"]:checked + span + .price {
+  color: #63bbcd;
+}
+
+/* Apply border on label when checked */
+.sticky-radio input[type="radio"]:checked ~ .price,
+.sticky-radio input[type="radio"]:checked ~ span {
+  font-weight: 700;
+}
+
+.sticky-radio input[type="radio"]:checked {
+  /* just to trigger sibling selectors */
+}
+
+/* MAIN BORDER MAGIC */
+.sticky-radio input[type="radio"]:checked {
+  outline: none;
+}
+
+.sticky-radio label:has(input[type="radio"]:checked) {
+  border-color: #63bbcd;
+  background: #fafafa;
+}
+
+/* Optional hover */
+.sticky-radio label:hover {
+  border-color: #d1d1d1;
+}
+
+@media(max-width: 768px) {
+  {% comment %} .sticky-inner {
+    flex-direction: column;
+  } {% endcomment %}
+ .sticky-radio label {
+        padding: 8px;
+        font-size: 10px;
+    }
+  .sticky-radio {
+    gap: 7px;
+  }
+ .sticky-atc .page-width {
+    padding: 0 1.5rem;
+}
+.sticky-btn {
+  font-size: 14px;
+        padding: 11px 0;
+}
+.sticky-radio .price {
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+}
+.sticky-inner {
+    gap: 7px;
+    flex-wrap: wrap;
+}
+.sticky-atc .custom-sub-freq {
+    width: 100%;
+        padding: 8px 3px;
+}
+.sticky-atc .custom-sub-freq-title {
+    min-width: 115px;
+}
+#sticky-variant {
+    padding: 10px 10px;
+}
+.sticky-atc .custom-sub-freq-wrapper {
+    flex-wrap: nowrap;
+    width: 100%;
+    
+}
+}
+/* 🔥 FORCE subscription dropdown visibility */
+.sticky-atc {
+  overflow: visible;
+}
+
+/* CSS-only toggle using :has() */
+.sticky-atc:has(input[name="sticky_purchase"][value="subscription"]:checked)
+  .custom-sub-freq-wrapper {
+    display: flex !important;
+    justify-content: flex-start;
+    margin-bottom: 5px;
+}
+
+.sticky-atc:has(input[name="sticky_purchase"][value="onetime"]:checked)
+  .custom-sub-freq-wrapper {
+  display: none !important;
+}
+
+
+</style>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  const sticky = document.getElementById('sticky-atc');
+  const variantSelect = document.getElementById('sticky-variant');
+  const radios = document.querySelectorAll('input[name="sticky_purchase"]');
+  const btn = document.getElementById('stickyAdd');
+
+  const onePrice = document.querySelector('[data-price-type="onetime"]');
+  const subPrice = document.querySelector('[data-price-type="sub"]');
+  const mainBtn = document.querySelector('.sticky-atc .custom-sub-btn');
+
+  const subWrapper = document.querySelector('.sticky-atc .custom-sub-freq-wrapper');
+  const subSelect  = document.getElementById('sticky-sub-freq');
+
+  /* ---------------- STICKY SHOW / HIDE ---------------- */
+  /* ---------------- STICKY SHOW / HIDE (DIV BASED) ---------------- */
+    let stickyTarget = document.querySelector('.sticky-atc .custom-sub-options-wrapper');
+
+    function toggleSticky() {
+      if (!stickyTarget) return;
+
+      const rect = stickyTarget.getBoundingClientRect();
+
+      rect.bottom < 0
+        ? sticky.classList.add('show')
+        : sticky.classList.remove('show');
+    }
+
+    window.addEventListener('scroll', toggleSticky);
+
+    // variant change safe
+    document.addEventListener('change', (e) => {
+      if (e.target.name === 'id') {
+        setTimeout(() => {
+          stickyTarget = document.querySelector('.custom-sub-options-wrapper');
+          toggleSticky();
+        }, 150);
+      }
+    });
+
+    toggleSticky();
+
+
+  /* ---------------- PRICE UPDATE ---------------- */
+  function updatePrices() {
+    const opt = variantSelect.selectedOptions[0];
+    if (!opt) return;
+
+    const price = opt.dataset.price;
+    const compare = opt.dataset.compare;
+
+    // One-time
+    if (compare && compare !== price) {
+      onePrice.innerHTML =
+        `<strike style="color:#999;margin-right:6px;">${compare}</strike>${price}`;
+    } else {
+      onePrice.textContent = price || '';
+    }
+
+    // Subscription
+    const planOpt = subSelect?.selectedOptions[0];
+    if (planOpt) {
+      const sp = planOpt.dataset.savePrice;
+      const sc = planOpt.dataset.saveComparePrice;
+
+      if (sc && sc !== sp) {
+        subPrice.innerHTML =
+          `<strike style="color:#999;margin-right:6px;">${sc}</strike>${sp}`;
+      } else {
+        subPrice.textContent = sp || '';
+      }
+    }
+  }
+
+  variantSelect.addEventListener('change', updatePrices);
+  subSelect?.addEventListener('change', updatePrices);
+
+  /* ---------------- RADIO TOGGLE (FIX #1) ---------------- */
+ function syncRadioState() {
+  const checked = document.querySelector(
+    'input[name="sticky_purchase"]:checked'
+  );
+
+  if (checked?.value === 'subscription') {
+    subWrapper.style.display = 'flex';
+  } else {
+    subWrapper.style.display = 'none';
+  }
+}
+
+
+  radios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      syncRadioState();
+      updatePrices();
+    });
+  });
+
+  // 🔥 RUN ON PAGE LOAD
+  syncRadioState();
+  updatePrices();
+
+  /* ---------------- BUTTON STATE ---------------- */
+  function setBtnState(state, text) {
+    btn.disabled = state;
+    btn.textContent = text;
+  }
+
+  /* ---------------- ADD TO CART (FIX #2) ---------------- */
+  btn.addEventListener('click', async () => {
+    const opt = variantSelect.selectedOptions[0];
+    if (!opt) return;
+
+    const type = document.querySelector(
+      'input[name="sticky_purchase"]:checked'
+    ).value;
+
+    let payload = {
+      id: opt.value,
+      quantity: 1
+    };
+
+    if (type === 'subscription' && subSelect?.value) {
+      payload.selling_plan = subSelect.value;
+    }
+
+    try {
+      setBtnState(true, 'Adding…');
+
+      const res = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('ATC failed');
+
+      // 🔥 REFRESH CART DRAWER CONTENT
+      const html = await fetch('/').then(r => r.text());
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+
+      const newDrawer = doc.querySelector('.cart-drawer');
+      const currentDrawer = document.querySelector('.cart-drawer');
+
+      if (newDrawer && currentDrawer) {
+        currentDrawer.innerHTML = newDrawer.innerHTML;
+      }
+
+      // 🔥 FORCE DRAWER OPEN
+      const drawerWrapper = document.querySelector('cart-drawer.drawer');
+      drawerWrapper?.classList.remove('is-empty');
+      drawerWrapper?.classList.add('active','animate');
+      document.body.classList.add('overflow-hidden');
+
+      setBtnState(false, 'Added ✓');
+      setTimeout(() => setBtnState(false, 'Add to basket'), 1200);
+
+    } catch (e) {
+      console.error(e);
+      setBtnState(false, 'Error – try again');
+    }
+  });
+
+});
+</script>
+
+ 

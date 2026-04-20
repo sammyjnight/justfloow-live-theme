@@ -1,0 +1,695 @@
+<style>
+  .performance {
+    width: 100%;
+    height: auto;
+    padding: 40px 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  .performance .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 100px;
+    box-sizing: border-box;
+  }
+  .performance h2 {
+    font-family: Figtree;
+    font-size: 45px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 58px;
+    letter-spacing: -1px;
+    margin: 0;
+    padding-bottom: 40px;
+  }
+  .performance .performace_mobile_inner {
+    display: none;
+  }
+  .performance .performace_desktop_inner {
+   display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    justify-items: center;
+    align-items: center;
+  }
+  .performance img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .performance h4 {
+    font-family: "EB Garamond";
+    font-size: 16px;
+    /* font-style: italic; */
+    font-weight: 400;
+    line-height: 32px;
+    letter-spacing: -0.4px;
+    margin: 0;
+  }
+  #bundle-{{ section.id }} h3 {
+    margin: 0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    font-family: Figtree;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.3; /* 133.333% */
+    letter-spacing: -0.4px;
+    position: relative;
+    width: 100%;
+  }
+  .performance h5 {
+    font-family: Figtree;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 0;
+  }
+  .performance .performance_col:last-child .performance_single {
+    /* padding-left: 50px; */
+  }
+  .performance .performance_single {
+    margin-top: 50px;
+    /* max-width: 344px; */
+  }
+   .performance .performance_col:first-child .performance_single:first-child, 
+  .performance .performance_col:last-child .performance_single:first-child {
+    margin: 0;
+  }
+  .performance .first {
+    position: absolute;
+    right: -55px;
+    top: 0;
+    translate: 0 -44%;
+  }
+  .performance .second {
+    position: absolute;
+    left: -65px;
+    top: 120px;
+    translate: -50% 0;
+  }
+  .performance .third {
+    position: absolute;
+    left: -88px;
+    top: 110px;
+    translate: -50% 0;
+  }
+  @media screen and (max-width: 1023px) {
+    .performance .container {
+      padding: 0 50px;
+    }
+    .performance_column-header {
+      display: block;
+      text-align: center;
+      margin-bottom: 20px;
+       padding-bottom: 0px !important;
+     
+  }
+     .performance_column-header h4 {
+        max-width: 700px;
+        margin: 0 auto ;
+     }
+    h2.h2-mob {
+    display: none;
+}
+    .performance .performace_desktop_inner {
+      display: none;
+    }
+    .performance .performace_mobile_inner {
+      display: flex;
+      flex-direction: column;
+    }
+    #bundle-{{ section.id }}   .performance_column:last-child {
+      display: grid;
+      justify-content: center;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+   #bundle-{{ section.id }} .performance_single_column {
+      background: #fff;
+      flex:1;
+      padding: 0 ;
+    }
+    .performance h3,
+    .performance h5 {
+      color: #121212 !important;
+    } 
+    .performance h2.first {
+      display: none;
+    }
+    #bundle-{{ section.id }} .performance_col img {
+    width: 60%;
+    margin: 0 auto 30px;
+    display: block;
+}
+     #bundle-{{ section.id }} .performance_single {
+  
+      margin: 0;
+}
+  }
+  
+  @media screen and (max-width: 991px) { 
+    .performance {
+      padding: 50px 0;
+    }
+    .performance .container {
+      padding: 0 25px;
+    }
+    
+  }
+    @media screen and (max-width: 767px) { 
+    /* .performance .performance_column:last-child {
+      flex-direction: column;
+    } */
+        .performance img {
+        width: 100%;
+          max-width:325px
+}
+      .performance h2 {
+        text-align: center;
+        font-size: 40px;
+line-height: 44px;
+letter-spacing: -0.4px;
+      }
+       .performance h4 {
+        text-align: center;
+         font-size: 21px;
+line-height: 32px; 
+letter-spacing: -0.4px;
+      }
+  }
+  h3.performance_top {
+    gap: 15px;
+}
+  .performance_single {
+    display: flex
+;
+    align-items: flex-start;
+}
+  
+</style>
+{% style %}
+  #bundle-{{ section.id }}{
+    {% if section.settings.bg_image != blank %}
+    background-image: url('{{section.settings.bg_image | img_url: 'master'}}');
+    {% else %}
+       background-color: {{section.settings.bg_color}};
+      {% endif %}
+  }
+  #bundle-{{ section.id }}h4,
+  #bundle-{{ section.id }}h3,
+  #bundle-{{ section.id }}h5,
+  #bundle-{{ section.id }}h2 {
+    color: {{section.settings.font_color}};
+  }
+    #bundle-{{ section.id }}{
+    padding-top:{{ section.settings.padding_top_desktop }}px;
+    padding-bottom:{{ section.settings.padding_bottom_desktop }}px;
+    margin-top:{{ section.settings.margin_top_desktop }}px;
+    margin-bottom:{{ section.settings.margin_bottom_desktop }}px;
+  }
+  #bundle-{{ section.id }} .performance_single svg {
+    min-width: 20px;
+    margin: 2px 10px 0 0;
+}
+    @media screen and (min-width: 1200px) {
+  .performance .performace_desktop_inner {
+    gap: 50px;
+  }
+    }
+  @media screen and (max-width: 650px) {
+   #bundle-{{ section.id }}{
+      padding-top:{{ section.settings.padding_top_mobile }}px !important;
+      padding-bottom:{{ section.settings.padding_bottom_mobile }}px !important;
+      margin-top:{{ section.settings.margin_top_mobile }}px !important;
+      margin-bottom:{{ section.settings.margin_bottom_mobile }}px !important;
+    }
+      #bundle-{{ section.id }}  .performance_column:last-child {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+     #bundle-{{ section.id }}  h5,
+      #bundle-{{ section.id }}   h3 {
+        text-align: left;
+        justify-content:start;
+      }
+      #bundle-{{ section.id }} .performance_single svg {
+    min-width: 18px;
+    margin: 2px 10px 0 0;
+}
+     #bundle-{{ section.id }} .performance_col img {
+    width: 100%;
+    margin: 0 auto 30px;
+    display: block;
+}
+    }
+    #bundle-{{ section.id }} .performance_single {
+    display: flex;
+    align-items: flex-start;
+}
+  
+   #bundle-{{ section.id }} .performance_column-header {
+    text-align: center;
+       padding-bottom: 30px;
+}
+  h2.rich-text__heading {
+    padding-bottom: 20px;
+}
+   #bundle-{{ section.id }} .performance_column-header  p.rich-text__caption,
+  #bundle-{{ section.id }} .performance_column-header  h2.rich-text__heading{
+    color: {{section.settings.font_color1}};
+  }
+{% endstyle %}
+<section class="performance" id="bundle-{{ section.id }}">
+  <div class="page-width">
+     <div class="performance_column-header">
+       <p
+                class="rich-text__caption {{ section.settings.text_style }} {{ section.settings.text_style }}--{{ section.settings.text_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order:1;    margin: 0 0 5px 0;"
+                {% endif %}
+              >
+                {{ section.settings.caption | escape }}
+              </p>
+              <h2
+                class="rich-text__heading rte inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: 2;"
+                {% endif %}
+              >
+                {{ section.settings.heading }}
+              </h2>
+             <div
+                class="subtitle--medium rich-text__text rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: 3;"
+                {% endif %}
+              >
+                {{ section.settings.text }}
+              </div>
+             </div>
+    <div class="performace_desktop_inner">
+      {%- for block in section.blocks -%}
+        {% case block.type %}
+          {% comment %}    <div class="performance_col">
+                      {% if section.settings.desc != blank %}
+                        <h4>
+                          {% if section.settings.svg != blank %}
+                              {{  section.settings.svg  }}
+                                 {% endif %}
+                          {{ section.settings.desc }}</h4>
+                      {% endif %}
+                      <div class="performance_single">
+                        {% if section.settings.headline1 != blank %}
+                          <h3 class="performance_top">
+                          {% if section.settings.svg1 != blank %}
+                              {{  section.settings.svg1  }}
+                                 {% endif %}
+                            {{ section.settings.headline1 }}
+                          </h3>
+                        {% endif %}
+                        {% if section.settings.desc1 != blank %}
+                          <h5>
+                            {{ section.settings.desc1 }}
+                          </h5>
+                        {% endif %}
+                      </div>
+                    </div> {% endcomment %}
+          {%- when 'image' -%}
+          {% if block.settings.image != blank %}
+            <div class="performance_col"><img src="{{ block.settings.image | img_url: 'master' }}"></div>
+          {% endif %}
+            {%- when 'content' -%}
+          <div class="performance_col">
+            <div class="performance_single">
+               {% if block.settings.svg2 != blank %}
+                    {{  block.settings.svg2  }}
+               {% endif %}
+              <div>
+                {% if block.settings.headline2 != blank %}
+                  <h3 class="performance_top">
+                    {{ block.settings.headline2 }}
+                  </h3>
+                {% endif %}
+                {% if block.settings.desc2 != blank %}
+                  <h5>
+                    {{ block.settings.desc2 }}
+                  </h5>
+                {% endif %}
+              </div>
+            </div>
+            <div class="performance_single">
+              {% if block.settings.svg3 != blank %}
+                    {{  block.settings.svg3  }}
+                       {% endif %}
+              <div>
+              {% if block.settings.headline3 != blank %}
+                <h3 class="performance_top">
+                  {{ block.settings.headline3 }}
+                </h3>
+              {% endif %}
+              {% if block.settings.desc3 != blank %}
+                <h5>
+                  {{ block.settings.desc3 }}
+                </h5>
+              {% endif %}
+                  </div>
+            </div>
+          </div>
+       {%- endcase -%}
+      {%- endfor -%}
+    </div>
+    <div class="performace_mobile_inner">
+      {%- for block in section.blocks -%}
+        {% case block.type %}
+       {%- when 'image' -%}
+      <div class="performance_column">
+        {% if block.settings.image != blank %}
+          <div class="performance_col"><img src="{{ block.settings.image | img_url: 'master' }}"></div>
+        {% endif %}
+      </div>
+      <div class="performance_column">
+        {%- for block in section.blocks -%}
+        {% case block.type %}
+        {%- when 'content' -%}
+          <div class="performance_single_column performance_single">
+               {% if block.settings.svg2 != blank %}
+                    {{  block.settings.svg2  }}
+               {% endif %}
+              <div>
+                {% if block.settings.headline2 != blank %}
+                  <h3 class="performance_top">
+                    {{ block.settings.headline2 }}
+                  </h3>
+                {% endif %}
+                {% if block.settings.desc2 != blank %}
+                  <h5>
+                    {{ block.settings.desc2 }}
+                  </h5>
+                {% endif %}
+              </div>
+            </div>
+            <div class="performance_single_column performance_single">
+              {% if block.settings.svg3 != blank %}
+                    {{  block.settings.svg3  }}
+                       {% endif %}
+              <div>
+              {% if block.settings.headline3 != blank %}
+                <h3 class="performance_top">
+                  {{ block.settings.headline3 }}
+                </h3>
+              {% endif %}
+              {% if block.settings.desc3 != blank %}
+                <h5>
+                  {{ block.settings.desc3 }}
+                </h5>
+              {% endif %}
+                  </div>
+            </div>
+           {%- endcase -%}
+      {%- endfor -%}
+      </div>
+             {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+  {
+     "name": "Bundle Section ",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "bg_image",
+        "label": "BG Image"
+      },
+      {
+        "type": "html",
+        "id": "heading",
+        "default": "t:sections.rich-text.blocks.heading.settings.heading.default",
+        "label": "t:sections.rich-text.blocks.heading.settings.heading.label"
+      },
+      {
+        "type": "select",
+        "id": "heading_size",
+        "options": [
+      {
+        "value": "h2",
+        "label": "t:sections.all.heading_size.options__1.label"
+      },
+      {
+        "value": "h1",
+        "label": "t:sections.all.heading_size.options__2.label"
+      },
+      {
+        "value": "h0",
+        "label": "t:sections.all.heading_size.options__3.label"
+      },
+      {
+        "value": "hxl",
+        "label": "t:sections.all.heading_size.options__4.label"
+      },
+      {
+        "value": "hxxl",
+        "label": "t:sections.all.heading_size.options__5.label"
+      }
+      ],
+        "default": "h1",
+        "label": "t:sections.all.heading_size.label"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "default": "t:sections.rich-text.blocks.text.settings.text.default",
+        "label": "t:sections.rich-text.blocks.text.settings.text.label"
+      },
+      {
+        "type": "color",
+        "id": "bg_color",
+        "label": "BackGround Color",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "font_color1",
+        "label": "Heading & Caption Color",
+        "default": "#7cbedb"
+      },
+      {
+        "type": "color",
+        "id": "font_color",
+        "label": "Text Color",
+        "default": "#FDFDFD"
+      },
+       {
+          "type": "text",
+          "id": "caption",
+          "default": "t:sections.rich-text.blocks.caption.settings.text.default",
+          "label": "t:sections.rich-text.blocks.caption.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            {
+              "value": "subtitle",
+              "label": "t:sections.rich-text.blocks.caption.settings.text_style.options__1.label"
+            },
+            {
+              "value": "caption-with-letter-spacing",
+              "label": "t:sections.rich-text.blocks.caption.settings.text_style.options__2.label"
+            }
+          ],
+          "default": "caption-with-letter-spacing",
+          "label": "t:sections.rich-text.blocks.caption.settings.text_style.label"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            {
+              "value": "small",
+              "label": "t:sections.rich-text.blocks.caption.settings.caption_size.options__1.label"
+            },
+            {
+              "value": "medium",
+              "label": "t:sections.rich-text.blocks.caption.settings.caption_size.options__2.label"
+            },
+            {
+              "value": "large",
+              "label": "t:sections.rich-text.blocks.caption.settings.caption_size.options__3.label"
+            }
+          ],
+          "default": "medium",
+          "label": "t:sections.rich-text.blocks.caption.settings.caption_size.label"
+        },
+        {
+      "type":"header",
+      "content":"Section Spacing Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top Desktop",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom Desktop",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Top Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top Mobile",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom Mobile",
+      "default": 30
+     },
+     {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Top Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Bottom Mobile",
+      "default": 0
+    }
+    ],
+     "blocks": [
+      {
+      "type": "content",
+      "name": "Content Block",
+      "settings": [
+        {
+        "type": "html",
+        "id": "svg2",
+        "label": "Pase svg code ( Icon )"
+      },
+         {
+        "type": "text",
+        "id": "headline2",
+        "label": "Headline2",
+        "default": "Peak"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "desc2",
+        "label": "Description2",
+        "default": "Equip your mind and body with the nutrients needed to focus longer, train harder, and surpass your goals."
+      },
+      {
+        "type": "html",
+        "id": "svg3",
+        "label": "Pase svg code ( Icon )"
+      },
+      {
+        "type": "text",
+        "id": "headline3",
+        "label": "Headline3",
+        "default": "Perform"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "desc3",
+        "label": "Description3",
+        "default": "Commit to your daily performance and recovery rituals and evolve into a fine-tuned, high-performing machine, day by day."
+      }
+      ]
+    },
+       {
+      "type": "image",
+      "name": "Featured Image Block",
+      "settings": [
+        {
+        "type": "html",
+        "id": "svg",
+        "label": "Pase svg code ( Icon )"
+      },
+        {
+        "type": "text",
+        "id": "mobile_headline",
+        "label": "Mobile Headline",
+        "default": "The Peak Performance System™"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "desc",
+        "label": "Description",
+        "default": "Designed for those who demand more. Become the scientist of your growth with natural formulas that fuel your mind, body, and recovery—empowering you to optimize every aspect of your life."
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Mid Image"
+      },
+        
+      ]
+    }
+     ],
+    "presets": [
+      {
+        "name": "Bundle Section "
+      }
+    ]
+  }
+{% endschema %}

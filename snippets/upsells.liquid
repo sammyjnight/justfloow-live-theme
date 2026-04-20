@@ -1,0 +1,414 @@
+<style>
+  div#recommendations-container::-webkit-scrollbar {
+    display: none; /* Chrome, Edge, Safari */
+}
+.drawer_widget_main {
+    position:relative;
+    background-color:#f5f5f5;
+    width:100%;
+    padding:20px 15px 15px;
+}
+  .drawer_widget_item_content_img {
+    width: 100px;
+    flex:none;
+    position:relative;
+}
+  .drawer_widget_item_content_img img{
+    width: 100%;
+    height:100%;
+    object-fit:contain;
+}
+.product__badge.product__badge--sale{
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, 0%);
+    width: max-content;
+    font-size: 10px;
+    font-family: 'Figtree';
+    background-color: #076d08;
+    color: #fff;
+    padding: 2px 5px;
+    border-radius: 2px;
+}
+  div#recommendations-container {
+    display: flex;
+    flex-direction:column;
+    gap: 10px;
+    overflow: hidden;
+    overflow-x: scroll;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE 10+ */
+} 
+  .drawer_widget_item_content_title {
+    padding-left: 10px;
+}
+  .drawer_widget_item {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    flex:none;
+}
+  .drawer_widget_item_content {
+    display: flex;
+    padding-bottom:10px;
+}
+  .drawer_widget_item select {
+    width: 100%;
+    margin-top: 10px;
+    display:none;
+}
+  .drawer_widget_item.active select{
+    display:block;
+  }
+  .drawer_widget_item_actions {
+    display: flex;
+    justify-content: space-between;
+    gap:10px;
+}
+.drawer_widget_item_actions button{
+  border:none;
+  background:none;
+  cursor:pointer;
+}
+  .drawer_widget_item_actions .add {
+    background-color: #fff;
+    color: #076d08;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor:pointer;
+    border:1px solid #076d08;
+    width:100%;
+}
+.drawer_widget_item_actions .add:hover{
+   background-color: #f5f5f5;
+}
+
+.drawer_widget_item_actions .chevron_up svg{
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.drawer_widget_item_actions .chevron_up.active svg{
+  transform: rotate(180deg);
+}
+  .drawer_widget_main h2{
+    font-size:20px;
+    margin: 0;
+    padding-bottom: 10px;
+  }
+  .drawer_widget_main p{
+    font-size: 14px;
+    font-family: 'Figtree';
+    margin: 0;
+    padding-bottom: 10px;
+    font-weight:400
+  }
+   .drawer_widget_main h3{
+    font-size: 15px;
+    font-family: 'Figtree';
+    margin: 0;
+    padding-bottom: 5px;
+    font-weight:700;
+  }
+  .drawer_widget_main .prices {
+    display: flex;
+    gap: 6px;
+  }
+  .drawer_widget_main .prices .compare_price{
+    font-size:12px;
+    text-decoration:line-through;
+  }
+  .drawer_widget_main .prices .price{
+    color:#076d08;
+    font-weight:500;
+  }
+  .drawer_widget_item_meta_content{
+    display:none;
+  }
+  .drawer_widget_item_meta_content.open{
+    display:block;
+  }
+
+  .meta_content_tabs {
+    margin-top: 15px;
+  }
+  .meta_content_keys{
+    border-top: 1px solid #e5e7eb;
+    margin-top: 15px;
+    padding-top: 15px;
+  }
+  .meta_content_keys ul{
+    margin: 0;
+    padding: 10px 20px 0;
+    list-style:none;
+  }
+  .meta_content_keys ul li{
+    font-size: 14px;
+    font-family: 'Figtree';
+    margin: 0;
+    padding: 4px 0;
+    position:relative;
+  }
+  .meta_content_keys ul li:before{
+    content: "";
+    position: absolute;
+    top:50%;
+    left: -20px;
+    transform:translate(0,-50%);
+    width: 16px;
+    height: 16px;
+    background:url('https://cdn.shopify.com/s/files/1/0594/8892/7953/files/tick.png?v=1760757974');
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+  .meta_content_tabs_content{
+    display:none;
+    border:1px solid #d8dadf;
+    {% comment %} border-top:none; {% endcomment %}
+    padding: 13px;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+  }
+  .meta_content_tabs_content.active{
+    display:block;
+  }
+  .meta_content_tabs_btns {
+    display: flex;
+    align-items: flex-end;
+  }
+  .meta_content_tabs_btns button{
+    position:relative;
+    display: flex;
+    background-color:#f5f5f1;
+    border:none;
+    border:1px solid #d8dadf;
+    border-right: none;
+    padding:15px;
+    cursor:pointer;
+  }
+  .meta_content_tabs_btns button:first-child{
+    border-top-left-radius: 16px;
+    border-right:1px solid #d8dadf;
+  }
+  .meta_content_tabs_btns button:nth-child(2){
+    border-left:none;
+    border-right:none;
+  }
+  .meta_content_tabs_btns button:nth-child(2).active{
+     border-left:1px solid #d8dadf;
+     border-right:1px solid #d8dadf;
+  }
+  .meta_content_tabs_btns button:nth-child(2).active + button{
+     border-left:none;
+  }
+  .meta_content_tabs_btns button:last-child{
+    border-right:1px solid #d8dadf;
+    border-top-right-radius: 16px;
+  }
+  .meta_content_tabs_btns button.active{
+    background-color:#fff;
+    padding-top:30px;
+    border-bottom:none;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+  }
+
+  .meta_content_tabs_content .reviewed {
+    display: flex;
+    gap: 18px;
+    padding-top: 14px;
+    align-items:center;
+}
+.meta_content_tabs_content .reviewd_image {
+    width: 50px;
+    height: 50px;
+    flex: none;
+}
+.meta_content_tabs_content .reviewd_image img{
+  width: 100%;
+  height: 100%;
+  object-fit:cover;
+  border-radius:100%;
+}
+  .meta_content_tabs_content.second .reviewed {
+   border-bottom: 1px solid #d8dadf;
+}
+  .meta_content_tabs_content.second .reviewed:last-child {
+   border: none;
+}
+.meta_content_tabs_content.second .reviewd_image{
+    width: 30px;
+    height: 30px;
+}
+.meta_content_tabs_content.second p{
+  font-size:12px;
+}
+.meta_content_tabs_content_last ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.meta_content_tabs_content_last ul li{
+  font-size: 14px;
+  font-family: 'Figtree';
+}
+ 
+
+</style>
+{% capture chevron-up %}
+  <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 24 24" width="1em" fill="#1E1F24" class="h-8 w-8 transition-transform duration-300 rotate-180" aria-hidden="true">
+    <path d="M24 24H0V0h24v24z" fill="none" opacity="0.87"></path>
+    <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6-1.41-1.41z"></path>
+  </svg>
+{% endcapture %}
+
+
+<div class="drawer_widget_main">
+    <h2>{{ settings.exclusive }}</h2>
+    <p>{{ settings.exclusive_desc }}</p>
+
+    <div class="drawer_widget_items" id="recommendations-container">
+    {% assign shown_products = "" %}
+    {% for item in cart.items %}
+    {% assign products = item.product.metafields.custom.exclusive_deal_products.value %}
+    {% for product in products %}
+      {% assign product_handle = product.handle %}
+
+      {% if shown_products contains product_handle %}
+        {% continue %}
+      {% endif %}
+
+        {% assign matched = false %}
+        {% for item in cart.items %}
+            {% if item.product.handle == product.handle %}
+                {% assign matched = true %}
+            {% endif %}
+        {% endfor %}
+
+    
+     <div class="drawer_widget_item" data-relevent="{{ item.id }}">
+      <div class="drawer_widget_item_content">
+        <div class="drawer_widget_item_content_img">
+        {{ product.featured_image | image_url:width:product.featured_image.width | image_tag:loading:'lazy' }}
+        {% if product.compare_at_price > product.price %}
+            {% assign saving = product.compare_at_price | minus: product.price %}
+            {% assign saving_percentage = saving | times: 100 | divided_by: product.compare_at_price %}
+            <span class="product__badge product__badge--sale">
+                Save {{ saving_percentage | round: 0 }}%
+            </span>
+        {% endif %}
+        </div>
+        {% assign details = product.metafields.custom.product_details.value %}
+        <div class="drawer_widget_item_content_title">
+            <h3>{{ product.title }}</h3>
+            <p>{{  product.description  }}</p>
+            <div class="prices">
+            {% if product.compare_at_price > product.price %}
+             <p class="compare_price">{{ product.compare_at_price | money }}</p>
+            {% endif %}
+            <p class="price">{{ product.price | money }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="drawer_widget_item_actions">
+        {% if matched %}
+        <button class="add" onclick="removeFromCart({{ product.variants[0].id}}, this, event)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" fill="none" class="rb-sm:w-5 rb-sm:h-5 w-4 h-4 text-positive-text fill-positive-text"><path d="M10.9767 7.91667C11.4351 7.91667 11.8101 7.54167 11.8101 7.08333V5.41667H13.4767C13.9351 5.41667 14.3101 5.04167 14.3101 4.58333C14.3101 4.125 13.9351 3.75 13.4767 3.75H11.8101V2.08333C11.8101 1.625 11.4351 1.25 10.9767 1.25C10.5184 1.25 10.1434 1.625 10.1434 2.08333V3.75H8.47672C8.01839 3.75 7.64339 4.125 7.64339 4.58333C7.64339 5.04167 8.01839 5.41667 8.47672 5.41667H10.1434V7.08333C10.1434 7.54167 10.5184 7.91667 10.9767 7.91667ZM6.81006 15.4167C5.89339 15.4167 5.15173 16.1667 5.15173 17.0833C5.15173 18 5.89339 18.75 6.81006 18.75C7.72672 18.75 8.47672 18 8.47672 17.0833C8.47672 16.1667 7.72672 15.4167 6.81006 15.4167ZM15.1434 15.4167C14.2267 15.4167 13.4851 16.1667 13.4851 17.0833C13.4851 18 14.2267 18.75 15.1434 18.75C16.0601 18.75 16.8101 18 16.8101 17.0833C16.8101 16.1667 16.0601 15.4167 15.1434 15.4167ZM7.72673 11.25H13.9351C14.5601 11.25 15.1101 10.9083 15.3934 10.3917L18.0934 5.275C18.3017 4.875 18.1601 4.375 17.7601 4.15833C17.3517 3.93333 16.8434 4.09167 16.6267 4.5L13.9351 9.58333H8.08506L4.53506 2.08333H2.64339C2.18506 2.08333 1.81006 2.45833 1.81006 2.91667C1.81006 3.375 2.18506 3.75 2.64339 3.75H3.47673L6.47672 10.075L5.35172 12.1083C4.74339 13.225 5.54339 14.5833 6.81006 14.5833H15.9767C16.4351 14.5833 16.8101 14.2083 16.8101 13.75C16.8101 13.2917 16.4351 12.9167 15.9767 12.9167H6.81006L7.72673 11.25Z" fill="currentcolor"></path></svg>
+         Remove from Cart
+        </button>
+        {% else %}
+        <button class="add" onclick="addToCart({{ product.variants[0].id}}, this, event)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 20 20" fill="none" class="rb-sm:w-5 rb-sm:h-5 w-4 h-4 text-positive-text fill-positive-text"><path d="M10.9767 7.91667C11.4351 7.91667 11.8101 7.54167 11.8101 7.08333V5.41667H13.4767C13.9351 5.41667 14.3101 5.04167 14.3101 4.58333C14.3101 4.125 13.9351 3.75 13.4767 3.75H11.8101V2.08333C11.8101 1.625 11.4351 1.25 10.9767 1.25C10.5184 1.25 10.1434 1.625 10.1434 2.08333V3.75H8.47672C8.01839 3.75 7.64339 4.125 7.64339 4.58333C7.64339 5.04167 8.01839 5.41667 8.47672 5.41667H10.1434V7.08333C10.1434 7.54167 10.5184 7.91667 10.9767 7.91667ZM6.81006 15.4167C5.89339 15.4167 5.15173 16.1667 5.15173 17.0833C5.15173 18 5.89339 18.75 6.81006 18.75C7.72672 18.75 8.47672 18 8.47672 17.0833C8.47672 16.1667 7.72672 15.4167 6.81006 15.4167ZM15.1434 15.4167C14.2267 15.4167 13.4851 16.1667 13.4851 17.0833C13.4851 18 14.2267 18.75 15.1434 18.75C16.0601 18.75 16.8101 18 16.8101 17.0833C16.8101 16.1667 16.0601 15.4167 15.1434 15.4167ZM7.72673 11.25H13.9351C14.5601 11.25 15.1101 10.9083 15.3934 10.3917L18.0934 5.275C18.3017 4.875 18.1601 4.375 17.7601 4.15833C17.3517 3.93333 16.8434 4.09167 16.6267 4.5L13.9351 9.58333H8.08506L4.53506 2.08333H2.64339C2.18506 2.08333 1.81006 2.45833 1.81006 2.91667C1.81006 3.375 2.18506 3.75 2.64339 3.75H3.47673L6.47672 10.075L5.35172 12.1083C4.74339 13.225 5.54339 14.5833 6.81006 14.5833H15.9767C16.4351 14.5833 16.8101 14.2083 16.8101 13.75C16.8101 13.2917 16.4351 12.9167 15.9767 12.9167H6.81006L7.72673 11.25Z" fill="currentcolor"></path></svg>
+         Add to Cart
+        </button>
+         {% endif %}
+         <button class="chevron_up" onclick="toggleMode(this)">{{ chevron-up }}</button>
+      </div>
+
+      {% assign key_benefits = product.metafields.custom.key_benefits.value %}
+      {% assign review = product.metafields.custom.vet_reviewed.value %}
+      {% assign key_ingredients = product.metafields.custom.key_ingredients.value %}
+      {% assign direction_for_use = product.metafields.custom.direction_for_use.value %}
+
+      <div class="drawer_widget_item_meta_content">
+
+      {% if key_benefits %}
+        <div class="meta_content_keys">
+          <h3>Key Benefits</h3>
+          {{ key_benefits.benefits | metafield_tag }}
+        </div>
+      {% endif %}
+
+        <div class="meta_content_tabs">
+          <div class="meta_content_tabs_btns">
+             <button class="active" onclick="openTab(this,0)">
+              {{settings.tab1}}
+             </button>
+             <button onclick="openTab(this,1)">
+               {{settings.tab2}}
+             </button>
+             <button onclick="openTab(this,2)">
+               {{settings.tab3}}
+             </button>
+          </div>
+          <div class="meta_content_tabs_contents">
+            
+            {% if review %}
+            <div class="meta_content_tabs_content first active"> 
+              <p>{{ review.review }}</p>
+              <div class="reviewed">
+                <div class="reviewd_image">
+                {% if review.profile %}
+                 {{ review.profile | image_url:width:review.profile.width | image_tag:loading:'lazy' }}
+                {% endif %}
+                </div>
+                <div class="reviewd_content">
+                  <h3>{{ review.name }}</h3>
+                  <p>{{ review.designation }}</p>
+                </div>
+              </div>
+            </div>
+            {% endif %}
+
+            {% if key_ingredients %}
+            <div class="meta_content_tabs_content second">
+               {% for key_ingredient in key_ingredients %}
+                <div class="reviewed">
+                  <div class="reviewd_image">
+                  {% if key_ingredient.image %}
+                  {{ key_ingredient.image | image_url:width:key_ingredient.image.width | image_tag:loading:'lazy' }}
+                  {% endif %}
+                  </div>
+                  <div class="reviewd_content">
+                    <h3>{{ key_ingredient.name }}</h3>
+                    <p>{{ key_ingredient.description }}</p>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+
+          {% endif %}
+          {% if direction_for_use %}
+            <div class="meta_content_tabs_content third">
+              <div class="meta_content_tabs_content_last">
+                {{ direction_for_use.direction | metafield_tag }}
+               </div>
+            </div>
+          {% endif %}
+
+          </div>
+        </div>
+      </div>
+     </div>
+    
+    
+     {% assign shown_products = shown_products | append: product_handle | append: "," %}
+    {% endfor %}
+    {% endfor %}
+    </div>
+</div>
+

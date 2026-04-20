@@ -1,0 +1,167 @@
+<section class="social-proof section--dark noise">
+  <div class="container">
+    <div class="social-proof__header animate-in">
+      <span class="eyebrow" style="color:rgba(0,166,210,0.6);display:block;margin-bottom:20px">{{ section.settings.eyebrow }}</span>
+      <h2 class="heading-lg social-proof__title">
+        {{ section.settings.heading_line1 }}<br />
+        <span>{{ section.settings.heading_line2 }}</span>
+      </h2>
+    </div>
+    <div class="video-testimonials animate-in">
+      {% for block in section.blocks %}
+        {% if block.type == 'video' %}
+          <button class="video-card" {{ block.shopify_attributes }}>
+            <div class="video-card__thumb">
+              {% if block.settings.thumbnail != blank %}
+                <img src="{{ block.settings.thumbnail | image_url: width: 400 }}" alt="{{ block.settings.name }}" loading="lazy" />
+              {% else %}
+                {% assign customer_img = 'customer-' | append: forloop.index | append: '.png' %}
+                <img src="{{ customer_img | asset_url }}" alt="{{ block.settings.name }}" loading="lazy" />
+              {% endif %}
+              <div class="video-card__play">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.9)"/><path d="M20 16l12 8-12 8V16z" fill="#054B65"/></svg>
+              </div>
+            </div>
+            <div class="video-card__name">{{ block.settings.name }}</div>
+            <div class="video-card__title">{{ block.settings.title }}</div>
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="social-proof__stat-bar animate-in">
+      <div style="display:flex;align-items:baseline;gap:6px">
+        <span class="social-proof__stat-number">{{ section.settings.customer_count }}</span>
+        <span class="social-proof__stat-text">{{ section.settings.customer_label }}</span>
+      </div>
+      <div class="social-proof__stat-divider"></div>
+      <div style="display:flex;align-items:baseline;gap:6px">
+        <span class="social-proof__stat-number">{{ section.settings.servings_count }}</span>
+        <span class="social-proof__stat-text">{{ section.settings.servings_label }}</span>
+      </div>
+      <div class="social-proof__stat-divider"></div>
+      <div style="display:flex;align-items:baseline;gap:6px">
+        <span class="social-proof__stat-number">{{ section.settings.rating }}</span>
+        <span class="social-proof__stat-text">{{ section.settings.rating_label }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Modal -->
+<div id="videoModal" class="video-modal" style="display:none">
+  <div class="video-modal__content">
+    <button id="videoModalClose" class="video-modal__close">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M8 8l16 16M24 8L8 24" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="video-modal__player">
+      <div class="video-modal__placeholder">
+        <img id="videoModalImg" src="" alt="" style="width:100%;height:100%;object-fit:cover;" />
+        <div class="video-modal__placeholder-text">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.9)"/><path d="M20 16l12 8-12 8V16z" fill="#054B65"/></svg>
+          <span>Video Testimonial</span>
+        </div>
+      </div>
+    </div>
+    <div class="video-modal__info">
+      <div id="videoModalName" class="video-modal__name"></div>
+      <div id="videoModalTitle" class="video-modal__title"></div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "GM Social Proof",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "TRUSTED ACROSS THE UK"
+    },
+    {
+      "type": "text",
+      "id": "heading_line1",
+      "label": "Heading Line 1",
+      "default": "What Our Customers Are Saying"
+    },
+    {
+      "type": "text",
+      "id": "heading_line2",
+      "label": "Heading Line 2 (accent)",
+      "default": "Real stories. Real results."
+    },
+    {
+      "type": "text",
+      "id": "customer_count",
+      "label": "Customer Count",
+      "default": "100K+"
+    },
+    {
+      "type": "text",
+      "id": "customer_label",
+      "label": "Customer Label",
+      "default": "customer purchases"
+    },
+    {
+      "type": "text",
+      "id": "servings_count",
+      "label": "Servings Count",
+      "default": "3M+"
+    },
+    {
+      "type": "text",
+      "id": "servings_label",
+      "label": "Servings Label",
+      "default": "servings worldwide"
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Rating",
+      "default": "4.6/5"
+    },
+    {
+      "type": "text",
+      "id": "rating_label",
+      "label": "Rating Label",
+      "default": "average rating"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Thumbnail"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Customer"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title / Quote",
+          "default": "Video testimonial"
+        },
+        {
+          "type": "url",
+          "id": "video_url",
+          "label": "Video URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Social Proof"
+    }
+  ]
+}
+{% endschema %}

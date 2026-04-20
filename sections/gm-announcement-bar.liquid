@@ -1,0 +1,53 @@
+<div class="announcement-bar">
+  <div class="announcement-bar__content">
+    <span class="announcement-bar__dot"></span>
+    {% for block in section.blocks %}
+      {% unless forloop.first %}
+        <span class="announcement-bar__sep">|</span>
+      {% endunless %}
+      {% if block.type == 'highlight' %}
+        <span class="announcement-bar__event">{{ block.settings.text }}</span>
+      {% else %}
+        <span>{{ block.settings.text }}</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "GM Announcement Bar",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Highlighted Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free UK Shipping Over \u00a340"
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "90-Day Money Back Guarantee"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Announcement Bar"
+    }
+  ]
+}
+{% endschema %}

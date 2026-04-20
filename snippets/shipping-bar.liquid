@@ -1,0 +1,333 @@
+<style>
+.gifts {
+    width: 100%;
+    position: relative;
+    margin: 10px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .1);
+    padding-bottom:10px;
+}
+.gifts__list {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    list-style: none;
+}
+.gifts__list .gift {
+    flex: 1;
+    display: flex;
+      justify-content: space-between;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 8px;
+    background-color: #fff;
+    padding: 12px 0 16px;
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+.gifts__list .gift:first-child {
+    padding-top: 20px;
+}
+.gifts__list .gift__image {
+    display: flex;
+}
+.gifts__list .gift__image img {
+    max-width: 48px;
+    max-height: 48px;
+}
+.gifts__list .gift:first-child .gift__image img {
+    max-width: 48px;
+    max-height: 48px;
+}
+.gifts__list .gift__content-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.gifts__list .gift__title * {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 14px;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: #1e1e1e;
+    margin: 8px 0 4px;
+}
+.gifts__list .gift__price {
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 14px;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: #1e1e1e;
+}
+.gifts__list .gift__checkbox,
+.gifts__list .gift__cross {
+    background-color: #212121;
+    position: absolute;
+    top: 0;
+    right: 0;
+    border-radius: 0 6px 0 8px;
+}
+.gifts__list .gift__checkbox {
+    display: none;
+    padding: 3.25px 3.25px 4.75px 4.75px;
+}
+.gifts__list .gift.active .gift__checkbox {
+    display: flex;
+}
+.gifts__list .gift__cross {
+    display: flex;
+    padding: 4px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+.gifts__list .gift.active .gift__cross {
+    display: none;
+}
+.gifts__list .gift__checkbox svg,
+.gifts__list .gift__cross svg {
+    width: 17px;
+    height: 17px;
+    color: #fff;
+    stroke: transparent;
+}
+.gifts__list .gift.active:before {
+    width: calc(100% + 2px);
+    border-color: #212121;
+}
+
+.gifts__list .gift:before {
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    left: -1px;
+    border: 3px solid rgba(0, 0, 0, 0);
+    border-radius: 8px;
+    content: "";
+}
+
+.gifts__list .gift.active + .gift:after {
+    background-color: #a1cbd1;
+}
+
+.gifts__list .gift:not(:first-child):after {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.1);
+    position: absolute;
+    top: 50%;
+    left: -1px;
+    transform: translate(-100%, -100%);
+}
+.gifts__list .gift:first-child:not(.active):before{
+    border-radius: 8px 0 0 8px;
+    border-right: none;
+    border-color: #212121;
+    width: calc(50% + 1px);
+}
+.gifts_bar p{
+    text-align: center;
+    margin: 7px 0 0;
+    font-size: 14px;
+    font-family: 'Figtree';
+    line-height: 1;
+    font-weight: 400;
+}
+.top-bar p{
+    margin: 0 0 5px;
+    text-align: center;
+    font-family: 'Figtree';
+    /* font-weight: 400; */
+    font-size: 14px;
+}
+.top-bar p strong{
+    font-weight: 700;
+}
+{% comment %} Abbas Temp Style {% endcomment %}
+ 
+ .gifts__list .gift {
+    border-radius: 8px;
+    padding: 0;
+    {% comment %} border: 4px solid rgba(0, 0, 0, 0.1); {% endcomment %}
+}
+.gifts__list .gift:before {
+    top: -4px;
+    bottom: -3px;
+    left: -2px;
+    border: 4px solid rgba(0, 0, 0, 0);
+}
+.gifts__list .gift:first-child {
+    padding-top: 0px;
+    border: unset;
+}
+.gifts__list {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 4px 0;
+    border-radius: 8px;
+}
+.gifts__list .gift.active:before {
+    width: calc({{ cart.total_price | times: 100 | divided_by: 5000 }}% + 2px);
+    max-width:100%;
+    border:unset;
+    left: 0;
+    background-color: #24b263;
+}
+.gifts__list .gift:first-child:not(.active):before {
+  border-radius: 8px;
+
+  {% if localization.country.iso_code == 'GB' %}
+    /* UK: threshold £40 */
+    width: calc({{ cart.total_price | times: 100 | divided_by: 4000 }}% + 2px);
+  {% else %}
+    /* Others: threshold $50 */
+    width: calc({{ cart.total_price | times: 100 | divided_by: 5000 }}% + 2px);
+  {% endif %}
+
+  max-width: 100%;
+  border: unset;
+  background-color: #24b263;
+}
+
+.gifts__list .gift.active .gift__checkbox,
+.gifts__list .gift__cross,
+.gifts__list .gift__image,
+.gifts__list .gift__content-wrap,
+.gifts__list .gift__title{
+display: none;
+}
+.gifts__list .gift:before {
+    position: absolute;
+    top: -4px;
+    bottom: -3px;
+    left: -2px;
+    border: 4px solid rgba(0, 0, 0, 0);
+    border-radius: 8px;
+    content: "";
+}
+
+{% comment %} Abbas Temp Style {% endcomment %}
+</style>
+
+
+<div class="gifts">
+    <div class="top-bar">{{ settings.shipping__text }}</div>
+    <ul class="gifts__list" data-total="{{ cart.total_price }}">
+         {% for item in cart.items %}
+            {% if item.selling_plan_allocation != blank %}
+                {%  assign subscription_shipping = true %}
+            {%  endif %}
+        {% endfor %}
+        {% if subscription_shipping %}
+            <style>
+                .gifts__list .gift.active:before {
+                    width: calc(100% + 0px);
+                }
+            </style>
+        {% endif %}
+        {% if settings.shipping_box_image %}
+        
+        {% if localization.country.iso_code == 'US' %}
+            {% assign shipping_box_threshold = settings.shipping_box_threshold_us | times: 100 %}
+        {% elsif localization.country.iso_code == 'GB' %}
+        {% assign shipping_box_threshold = settings.shipping_box_threshold | times: 100 %}
+        {% else %}
+        {% assign shipping_box_threshold = settings.shipping_box_threshold_us | times: 100 %}
+        {% endif %} 
+
+        <li class="gift gift--1 {% if cart.total_price > shipping_box_threshold or subscription_shipping %} active {% endif %}" data-total="{{ shipping_box_threshold }}" data-product="">
+            <div class="gift__image">
+                {{ settings.shipping_box_image | image_url:width:settings.shipping_box_image.width | image_tag:loading:'lazy' }}
+            </div>
+            <div class="gift__content-wrap">
+            <div class="gift__title">
+                <h6>{{ settings.shipping_box_text }}</h6>
+            </div>
+            <span class="gift__price">{{ settings.shipping_box_price }}</span>
+            </div>
+            <div class="gift__checkbox">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.1074 4.96503L11.6524 5.41503C10.0849 6.98628 8.8974 8.28943 7.42236 9.79007L5.80236 8.42007L5.31236 8.00506L4.48737 8.98506L4.97236 9.39506L7.05236 11.1551L7.50236 11.5351L7.92236 11.1201C9.64236 9.39637 10.8686 8.01685 12.5624 6.32005L13.0124 5.86504L12.1074 4.96503Z" fill="white"></path>
+            </svg>
+            </div>
+            <div class="gift__cross">
+            <svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.7123 7.22703L12 10.9393L8.28769 7.22703L7.22703 8.28769L10.9393 12L7.22703 15.7123L8.28769 16.773L12 13.0607L15.7123 16.773L16.773 15.7123L13.0607 12L16.773 8.28769L15.7123 7.22703Z" fill="currentColor"></path>
+            </svg>
+            </div>
+        </li>
+        {% endif %}
+        
+        {% assign first_product = settings.first_free_product_box %}
+        {% assign first_free_product_box_threshold = settings.first_free_product_box_threshold | times: 100 %}
+        {% if first_product != blank %}  
+        <li class="gift gift--3 {% if cart.total_price > first_free_product_box_threshold %} active {% endif %}" data-total="{{ first_free_product_box_threshold }}" data-product="{{ first_product.selected_or_first_available_variant.id }}">
+        {% if first_product.featured_image %}
+            <div class="gift__image">
+            {{ first_product.featured_image | image_url:width:first_product.featured_image.width | image_tag:loading:'lazy' }}
+            </div>
+        {% endif %}
+            <div class="gift__content-wrap">
+            <div class="gift__title">
+                <h6>{{ first_product.title | escape }}</h6>
+            </div>
+            <span class="gift__price">{{ first_free_product_box_threshold | money }}</span>
+            </div>
+            <div class="gift__checkbox">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.1074 4.96503L11.6524 5.41503C10.0849 6.98628 8.8974 8.28943 7.42236 9.79007L5.80236 8.42007L5.31236 8.00506L4.48737 8.98506L4.97236 9.39506L7.05236 11.1551L7.50236 11.5351L7.92236 11.1201C9.64236 9.39637 10.8686 8.01685 12.5624 6.32005L13.0124 5.86504L12.1074 4.96503Z" fill="white"></path>
+            </svg>
+            </div>
+            <div class="gift__cross">
+            <svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.7123 7.22703L12 10.9393L8.28769 7.22703L7.22703 8.28769L10.9393 12L7.22703 15.7123L8.28769 16.773L12 13.0607L15.7123 16.773L16.773 15.7123L13.0607 12L16.773 8.28769L15.7123 7.22703Z" fill="currentColor"></path>
+            </svg>
+            </div>
+        </li>
+        {% endif %}
+        
+        {% assign second_product = settings.second_free_product_box %}
+        {% assign second_free_product_box_threshold = settings.second_free_product_box_threshold | times: 100 %}
+        {% if second_product != blank %}  
+        <li class="gift gift--3 {% if cart.total_price > second_free_product_box_threshold %} active {% endif %}" data-total="{{ second_free_product_box_threshold  }}" data-product="{{ second_product.selected_or_first_available_variant.id }}">
+        {% if second_product.featured_image %}
+            <div class="gift__image">
+            {{ second_product.featured_image | image_url:width:second_product.featured_image.width | image_tag:loading:'lazy' }}
+            </div>
+        {% endif %}
+            <div class="gift__content-wrap">
+            <div class="gift__title">
+                <h6>{{ second_product.title | escape }}</h6>
+            </div>
+            <span class="gift__price">{{ second_free_product_box_threshold | money }}</span>
+            </div>
+            <div class="gift__checkbox">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.1074 4.96503L11.6524 5.41503C10.0849 6.98628 8.8974 8.28943 7.42236 9.79007L5.80236 8.42007L5.31236 8.00506L4.48737 8.98506L4.97236 9.39506L7.05236 11.1551L7.50236 11.5351L7.92236 11.1201C9.64236 9.39637 10.8686 8.01685 12.5624 6.32005L13.0124 5.86504L12.1074 4.96503Z" fill="white"></path>
+            </svg>
+            </div>
+            <div class="gift__cross">
+            <svg class="icon icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15.7123 7.22703L12 10.9393L8.28769 7.22703L7.22703 8.28769L10.9393 12L7.22703 15.7123L8.28769 16.773L12 13.0607L15.7123 16.773L16.773 15.7123L13.0607 12L16.773 8.28769L15.7123 7.22703Z" fill="currentColor"></path>
+            </svg>
+            </div>
+        </li>
+        {% endif %}
+    </ul>
+    <div class="gifts_bar">
+        {% if subscription_shipping %}
+         <p><strong>🎉 You've unlocked free shipping!</strong></p>
+        {% else %}
+        {% if cart.total_price < shipping_box_threshold %}
+        <p>Spend <strong style=" font-weight: bold; ">{{ shipping_box_threshold | minus: cart.total_price | money }}</strong> more for <strong>Free Shipping</strong></p>
+        {% elsif cart.total_price > shipping_box_threshold and cart.total_price   %} <p><strong>🎉 You've unlocked free shipping!</strong></p>
+        {% comment %} {% elsif cart.total_price > shipping_box_threshold and cart.total_price < first_free_product_box_threshold  %}
+        <p>Spend <strong>{{ first_free_product_box_threshold | minus: cart.total_price | money }}</strong> more for a <strong> {{ first_product.title }}</strong></p>
+        {% elsif cart.total_price > first_free_product_box_threshold and cart.total_price < second_free_product_box_threshold  %}
+        <p>Spend <strong>{{ second_free_product_box_threshold | minus: cart.total_price | money }}</strong> more for a <strong> {{ second_product.title }}</strong></p> {% endcomment %}
+        {% endif %}
+        {% endif %}
+    </div>
+</div>

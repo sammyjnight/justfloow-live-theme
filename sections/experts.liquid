@@ -1,0 +1,417 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.5.8/slick.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.5.8/slick-theme.min.css">
+
+<style>
+  #experts-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top_desktop }}px;
+    padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    margin-top: {{ section.settings.margin_top_desktop }}px;
+    margin-bottom: {{ section.settings.margin_bottom_desktop }}px;
+  }
+
+  @media (max-width: 650px) {
+    #experts-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+      margin-top: {{ section.settings.margin_top_mobile }}px;
+      margin-bottom: {{ section.settings.margin_bottom_mobile }}px;
+    }
+  }
+
+  .experts-inner {
+    display: grid !important;
+    grid-template-columns: {{ section.settings.layout_columns }};
+    align-items: center;
+  }
+
+  .experts-img,
+  .experts-content {
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;
+  }
+
+  .experts-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .experts-content-inner {
+    padding: 50px 40px;
+  }
+
+  .experts h2 {
+    margin: 0 0 15px;
+    letter-spacing: -0.4px;
+  }
+
+  /* Slick fixes */
+  .slick-track {
+    display: flex !important;
+  }
+
+  .slick-slide {
+    height: inherit !important;
+  }
+
+  .experts .slick-prev,
+  .experts .slick-next {
+    width: 35px;
+    height: 35px;
+    background: #fff;
+    border-radius: 50%;
+    top: 97%;
+    transform: translate(40px, -100%);
+  }
+
+  .experts .slick-prev {
+    left: 0;
+    z-index: 1;
+  }
+
+  .experts .slick-next {
+    left: 40px;
+  }
+
+  .experts .slick-prev:before,
+  .experts .slick-next:before {
+    content: '';
+    width: 35px;
+    height: 35px;
+    display: block;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .experts .slick-prev:before {
+    background-image: url(https://cdn.shopify.com/s/files/1/0594/8892/7953/files/arrow-left.svg?v=1729163499);
+  }
+
+  .experts .slick-next:before {
+    background-image: url(https://cdn.shopify.com/s/files/1/0594/8892/7953/files/arrow-right.svg?v=1729163499);
+  }
+
+  @media (max-width: 768px) {
+    .experts-inner {
+      display: flex !important;
+      flex-direction: column-reverse;
+    }
+
+    .experts-content-inner {
+      padding: 50px 25px 70px;
+    }
+
+    .experts .slick-prev,
+    .experts .slick-next {
+      width: 30px;
+      height: 30px;
+    }
+
+    .experts .slick-prev:before,
+    .experts .slick-next:before {
+      width: 20px;
+      height: 14px;
+      background-size: cover;
+    }
+  }
+  .experts-outer {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .experts-outer .slick-list.draggable {
+    margin:0 !important
+  }
+  .banner__text.rte.bullet {
+    padding-left: 25px;
+    margin: 20px 0;
+  }
+  .banner__text.rte.subtitle.bullet p {
+    position: relative;
+  }
+  .banner__text.rte.subtitle.bullet p::before{
+    content: '';
+    position: absolute;
+    left: -25px;
+    width: 15px;
+    height: 15px;
+    background: url(/cdn/shop/files/tick-new.svg?v=1718033504) no-repeat;
+    top: 4px;
+    background-size: cover;
+  }
+  
+</style>
+
+   <section class="experts" id="experts-{{ section.id }}">
+        <div class="page-width">
+            <div class="experts-outer ">
+               {%- for block in section.blocks -%}
+                <div class="experts-inner  color-{{ section.settings.color_scheme }} gradient{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %} ">
+                    <div class="experts-content " >
+                        <div class="experts-content-inner">
+                            <h2
+                              class="banner__heading inline-richtext {{ block.settings.heading_size }}"
+                              {{ block.shopify_attributes }}
+                            >
+                              {{ block.settings.heading }}
+                            </h2>
+                              <div class="banner__text rte {{ block.settings.text_style }}" {{ block.shopify_attributes }}>
+                                <p>{{ block.settings.text }}</p>
+                              </div>
+                           <div class="banner__text rte {{ block.settings.text_style2 }}" style="margin-top: 15px;" {{ block.shopify_attributes }}>
+                                <p>{{ block.settings.text2 }}</p>
+                              </div>
+                        </div>
+                    </div>
+                    <div class="experts-img">
+                     
+                         {%- if block.settings.image != blank -%}
+                          <span class="">
+                            <img src="{{ block.settings.image | img_url: 'master' }}" width="" height="" alt="">
+                             </span>
+                             {% endif %}
+                        
+                    </div>
+                </div>
+              {%- endfor -%}
+            </div>
+        </div>
+    </section>
+    <script type="text/javascript">
+        $(document).on('ready', function() {
+          $(".experts-outer").slick({
+            infinite: true,
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            dots:false,
+            arrows:true,
+          });
+        });
+    </script>  
+{% schema %}
+  {
+    "name": "Experts Formula",
+     "blocks": [
+    {
+      "type": "Content",
+      "name": "Content",
+      "settings": [
+        {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image "
+        },
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "t:sections.image-banner.blocks.heading.settings.heading.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h2",
+              "label": "t:sections.all.heading_size.options__1.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.all.heading_size.options__2.label"
+            },
+            {
+              "value": "h0",
+              "label": "t:sections.all.heading_size.options__3.label"
+            },
+            {
+              "value": "hxl",
+              "label": "t:sections.all.heading_size.options__4.label"
+            },
+            {
+              "value": "hxxl",
+              "label": "t:sections.all.heading_size.options__5.label"
+            }
+          ],
+          "default": "h1",
+          "label": "t:sections.all.heading_size.label"
+        },
+       {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:sections.image-banner.blocks.text.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            {
+              "value": "body",
+              "label": "t:sections.image-banner.blocks.text.settings.text_style.options__1.label"
+            },
+            {
+              "value": "subtitle",
+              "label": "t:sections.image-banner.blocks.text.settings.text_style.options__2.label"
+            },
+            {
+              "value": "subtitle bullet",
+              "label": "Bullet Points"
+            },
+            {
+              "value": "caption-with-letter-spacing",
+              "label": "t:sections.image-banner.blocks.text.settings.text_style.options__3.label"
+            }
+          ],
+          "default": "body",
+          "label": "t:sections.image-banner.blocks.text.settings.text_style.label"
+        },
+        {
+          "type": "richtext",
+          "id": "text2",
+          "label": "t:sections.image-banner.blocks.text.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "text_style2",
+          "options": [
+            {
+              "value": "body",
+              "label": "t:sections.image-banner.blocks.text.settings.text_style.options__1.label"
+            },
+            {
+              "value": "subtitle",
+              "label": "t:sections.image-banner.blocks.text.settings.text_style.options__2.label"
+            },
+            {
+              "value": "caption-with-letter-spacing",
+              "label": "t:sections.image-banner.blocks.text.settings.text_style.options__3.label"
+            }
+          ],
+          "default": "body",
+          "label": "t:sections.image-banner.blocks.text.settings.text_style.label"
+        }
+        
+      ]
+    }
+  ],
+    "settings": [
+      {
+      "type": "select",
+      "id": "layout_columns",
+      "label": "Image / Content width",
+      "default": "1fr 1.45fr",
+      "options": [
+        {
+          "value": "1.75fr 1fr",
+          "label": "Image small"
+        },
+        {
+          "value": "1fr 1fr",
+          "label": "Equal"
+        },
+        {
+          "value": "1fr 1.45fr",
+          "label": "Image large (default)"
+        }
+      ]
+    },
+    { "type":"header",
+      "content":"Section Spacing Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Top Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom Mobile",
+      "default": 0
+     },
+     {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Top Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Bottom Mobile",
+      "default": 0
+    },
+       {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "t:sections.all.colors.label",
+        "default": "scheme-1"
+        }
+    ],
+    "presets": [
+      {
+        "name": "Experts Formula",
+        "category": "Review",
+      }
+    ]
+  }
+  
+{% endschema %}

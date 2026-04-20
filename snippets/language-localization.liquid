@@ -1,0 +1,117 @@
+{%- comment -%}
+  Renders the language and country picker for the localization form
+  Accepts:
+    - localPosition: pass in the position in which the form is coming up to create specific IDs
+{%- endcomment -%}
+
+{%- assign language_country_code = localization.language.iso_code -%}
+
+{%- case language_country_code -%}
+  {%- when "en" -%}
+    {%- assign country_code = "us" -%}
+  {%- when "fr" -%}
+    {%- assign country_code = "fr" -%}
+  {%- when "de" -%}
+    {%- assign country_code = "de" -%}
+  {%- when "es" -%}
+    {%- assign country_code = "es" -%}
+  {%- when "it" -%}
+    {%- assign country_code = "it" -%}
+  {%- when "jp" -%}
+    {%- assign country_code = "jp" -%}
+  {%- when "zh" -%}
+    {%- assign country_code = "cn" -%}
+  {%- when "pt" -%}
+    {%- assign country_code = "pt" -%}
+  {%- when "ru" -%}
+    {%- assign country_code = "ru" -%}
+  {%- else -%}
+    {%- assign country_code = language_country_code -%}  <!-- Default to the language code itself if no match found -->
+{%- endcase -%}
+
+<div class="disclosure">
+  <button
+    type="button"
+    class="disclosure__button localization-form__select localization-selector link link--text caption-large"
+    aria-expanded="false"
+    aria-controls="{{ localPosition }}List"
+    aria-describedby="{{ localPosition }}Label"
+  >
+    <span class="country-flag">
+      <img
+        src="https://flagcdn.com/24x18/{{ country_code | downcase }}.png"
+        alt="{{ localization.language.endonym_name }} flag"
+        class="country-flag__image"
+      >
+    </span>
+    <span>{{ localization.language.endonym_name | capitalize }}</span>
+    {{ 'icon-caret.svg' | inline_asset_content }}
+  </button>
+  <div class="disclosure__list-wrapper language-selector" hidden>
+    <ul id="{{ localPosition }}List" role="list" class="disclosure__list list-unstyled">
+      {%- for language in localization.available_languages -%}
+        {%- assign language_code = language.iso_code -%}
+        {%- case language_code -%}
+          {%- when "en" -%}
+            {%- assign country_flag_code = "us" -%}
+          {%- when "fr" -%}
+            {%- assign country_flag_code = "fr" -%}
+          {%- when "de" -%}
+            {%- assign country_flag_code = "de" -%}
+          {%- when "es" -%}
+            {%- assign country_flag_code = "es" -%}
+          {%- when "it" -%}
+            {%- assign country_flag_code = "it" -%}
+          {%- when "jp" -%}
+            {%- assign country_flag_code = "jp" -%}
+          {%- when "zh" -%}
+            {%- assign country_flag_code = "cn" -%}
+          {%- when "pt" -%}
+            {%- assign country_flag_code = "pt" -%}
+          {%- when "ru" -%}
+            {%- assign country_flag_code = "ru" -%}
+          {%- else -%}
+            {%- assign country_flag_code = language_code -%}
+        {%- endcase -%}
+
+        <li class="disclosure__item" tabindex="-1">
+          <a
+            class="link link--text disclosure__link caption-large focus-inset"
+            href="#"
+            hreflang="{{ language.iso_code }}"
+            lang="{{ language.iso_code }}"
+            {% if language.iso_code == localization.language.iso_code %}
+              aria-current="true"
+            {% endif %}
+            data-value="{{ language.iso_code }}"
+          >
+            <span class="country-flag">
+              <img
+                src="https://flagcdn.com/24x18/{{ country_flag_code | downcase }}.png"
+                alt="{{ language.endonym_name }} flag"
+                class="country-flag__image"
+              >
+            </span>
+            <span>{{ language.endonym_name | capitalize }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+<input type="hidden" name="locale_code" value="{{ localization.language.iso_code }}">
+
+<style>
+  .country-flag {
+    display: inline-block;
+    width: 24px; /* Adjust the size of the flag as needed */
+    margin-right: 8px; /* Space between the flag and country name */
+    vertical-align: middle; /* Aligns the flag with the text */
+  }
+
+  .country-flag__image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>

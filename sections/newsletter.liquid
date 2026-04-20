@@ -1,0 +1,386 @@
+        {%- style -%}
+          .ct-field__button{
+            color: var(--Black-900, #121212);
+            font-feature-settings: 'liga' off, 'clig' off;
+            /* Button/Small */
+            font-family: "Space Grotesk";
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 28px; /* 175% */
+            letter-spacing: -0.4px;
+          }
+          label.field__label {
+              display: flex;
+              align-items: center;
+              justify-content: flex-start;
+              gap: 6px;
+              color: var(--Black-900, #121212);
+              font-feature-settings: 'liga' off, 'clig' off;
+              font-family: Inter;
+              font-size: 16px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: 26px;
+              left: 0;
+          }
+            .newsletter__with_img {
+                  display: flex;
+                  justify-items: center;
+                  align-items: center;
+              }
+          .newsletter-form__field-wrapper .field__input {
+                padding-left: 0rem;
+                border-bottom: 1px solid var(--Black-900, #121212);
+            }
+          .newsletter-form__field-wrapper .field:after,
+           .newsletter-form__field-wrapper .field:before{
+             display:none
+           }
+           .field__input:focus-visible{
+              box-shadow: unset !important;
+              outline: 0;
+              border-radius: var(--inputs-radius);
+           }
+          .newsletter-form__button {
+              width: auto !important;
+              }
+           @media screen and (min-width: 799px) and (max-width: 1099px) {
+              .h0 {
+                  font-size: calc(var(--font-heading-scale)* 3.5rem);
+                  letter-spacing: -1px;
+              }
+                 .newsletter__with_content {
+                      padding-right: 5rem;
+                  }
+               .newsletter__subheading {
+                margin-top: 1rem;
+            }
+           }
+           @media screen and (min-width: 651px) and (max-width: 798px) {
+              .h0 {
+                  font-size: calc(var(--font-heading-scale)* 3rem);
+                  letter-spacing: -1px;
+              }
+             .newsletter__with_content {
+                      padding-right: 3rem;
+                  }
+           }
+             
+          @media screen and (min-width: 750px) {
+              .Newsletter-image {
+                display: block;
+                width: 50%;
+              }
+            .newsletter__with_content{
+                 width: 50%; 
+              text-align: left;
+              padding-left: 0;
+              }
+           .newsletter__with_img .newsletter-form {
+              max-width: 100% !important;
+          }
+            .newsletter__wrapper .newsletter-form__field-wrapper{
+               max-width: 100% !important;
+            }
+              
+            }
+          @media screen and (max-width: 651px) {
+          .newsletter__with_content{
+              text-align: left;
+              padding: 0;
+              }
+            .newsletter__with_img {
+                flex-direction: column-reverse;
+                gap: 50px;
+            }
+             }
+           @media screen and (min-width: 750px) and (max-width: 1366px) {
+   .newsletter__with_content .subtitle {
+      font-size: 1.7rem;
+      line-height: calc(1 + .3 / var(--font-body-scale));
+    }
+  }
+      {%- endstyle -%}
+{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
+{{ 'newsletter-section.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class=" section-{{ section.id }}-padding newsletter__with_img newsletter center {% if section.settings.full_width == false %}newsletter--narrow page-width{% endif %}">
+  <div class="newsletter__with_content newsletter__wrapper color-{{ section.settings.color_scheme }} gradient content-container isolate{% if section.settings.full_width %} content-container--full-width{% endif %}">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          {% render block %}
+        {%- when 'heading' -%}
+          <h2
+            class="inline-richtext {{ block.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            {{ block.shopify_attributes }}
+            {% if settings.animations_reveal_on_scroll %}
+              data-cascade
+              style="--animation-order: {{ forloop.index }};"
+            {% endif %}
+          >
+            {{ block.settings.heading }}
+          </h2>
+        {%- when 'paragraph' -%}
+          <div
+            class="newsletter__subheading rte subtitle{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            {{ block.shopify_attributes }}
+            {% if settings.animations_reveal_on_scroll %}
+              data-cascade
+              style="--animation-order: {{ forloop.index }};"
+            {% endif %}
+          >
+            {{ block.settings.text }}
+          </div>
+        {%- when 'email_form' -%}
+          <div {{ block.shopify_attributes }}>
+            {% form 'customer', class: 'newsletter-form' %}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <div
+                class="newsletter-form__field-wrapper{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: {{ forloop.index }};"
+                {% endif %}
+              >
+                <div class="field">
+                  <input
+                    id="NewsletterForm--{{ section.id }}"
+                    type="email"
+                    name="contact[email]"
+                    class="field__input"
+                    value="{{ form.email }}"
+                    aria-required="true"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    autocomplete="email"
+                    {% if form.errors %}
+                      autofocus
+                      aria-invalid="true"
+                      aria-describedby="Newsletter-error--{{ section.id }}"
+                    {% elsif form.posted_successfully? %}
+                      aria-describedby="Newsletter-success--{{ section.id }}"
+                    {% endif %}
+                    placeholder="{{ 'newsletter.label' | t }}"
+                    required
+                  >
+                  <label class="field__label" for="NewsletterForm--{{ section.id }}">
+                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M4.07663 7.12645C4.23287 6.61428 4.70913 6.2417 5.27242 6.2417H19.2724C19.8357 6.2417 20.312 6.61428 20.4682 7.12645L12.2724 12.5903L4.07663 7.12645ZM2.52245 7.47796C2.52231 7.48596 2.5223 7.49396 2.52242 7.50195V17.4917C2.52242 19.0105 3.75364 20.2417 5.27242 20.2417H19.2724C20.7912 20.2417 22.0224 19.0105 22.0224 17.4917V7.50193M20.5224 8.89309V17.4917C20.5224 18.1821 19.9628 18.7417 19.2724 18.7417H5.27242C4.58206 18.7417 4.02242 18.1821 4.02242 17.4917V8.89309L11.8564 14.1157C12.1083 14.2837 12.4365 14.2837 12.6884 14.1157L20.5224 8.89309ZM22.0224 7.47799C22.015 5.96552 20.7866 4.7417 19.2724 4.7417H5.27242C3.75822 4.7417 2.52985 5.9655 2.52245 7.47796" fill="#121212"/>
+                    </svg>
+              {{ 'newsletter.label' | t }}
+                  </label>
+                  <button
+                    type="submit"
+                    class="newsletter-form__button field__button ct-field__button"
+                    name="commit"
+                    id="Subscribe"
+                    aria-label="{{ 'newsletter.button_label' | t }}"
+                  >
+                    <span class="svg-wrapper">
+                      <!-- {{- 'icon-arrow.svg' | inline_asset_content -}} -->
+                    </span>
+                     Signup
+                  </button>
+                </div>
+                {%- if form.errors -%}
+                  <small class="newsletter-form__message form__message" id="Newsletter-error--{{ section.id }}">
+                    <span class="svg-wrapper">
+                      {{- 'icon-error.svg' | inline_asset_content -}}
+                    </span>
+                    {{- form.errors.translated_fields.email | capitalize }}
+                    {{ form.errors.messages.email -}}
+                  </small>
+                {%- endif -%}
+              </div>
+              {%- if form.posted_successfully? -%}
+                <h3
+                  class="newsletter-form__message newsletter-form__message--success form__message"
+                  id="Newsletter-success--{{ section.id }}"
+                  tabindex="-1"
+                  autofocus
+                >
+                  <span class="svg-wrapper">
+                    {{- 'icon-success.svg' | inline_asset_content -}}
+                  </span>
+                  {{- 'newsletter.success' | t }}
+                </h3>
+              {%- endif -%}
+            {% endform %}
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+ {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'image_block' -%}
+
+           <div class="Newsletter-image" >
+              <img
+                src="{{ block.settings.image | img_url: 'master' }}"
+                alt="{{ block.settings.image.alt | escape }}"
+                class="three-image-banner-img"
+              />
+            </div>
+        {%- endcase -%}
+    {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.newsletter.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "default": true,
+      "label": "t:sections.newsletter.settings.full_width.label"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.newsletter.settings.paragraph.content"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 52
+    }
+  ],
+  "blocks": [
+     {
+      "type": "image_block",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+     },
+    {
+      "type": "heading",
+      "name": "t:sections.newsletter.blocks.heading.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "t:sections.newsletter.blocks.heading.settings.heading.default",
+          "label": "t:sections.newsletter.blocks.heading.settings.heading.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h2",
+              "label": "t:sections.all.heading_size.options__1.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.all.heading_size.options__2.label"
+            },
+            {
+              "value": "h0",
+              "label": "t:sections.all.heading_size.options__3.label"
+            },
+            {
+              "value": "hxl",
+              "label": "t:sections.all.heading_size.options__4.label"
+            },
+            {
+              "value": "hxxl",
+              "label": "t:sections.all.heading_size.options__5.label"
+            }
+          ],
+          "default": "h1",
+          "label": "t:sections.all.heading_size.label"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "name": "t:sections.newsletter.blocks.paragraph.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "t:sections.newsletter.blocks.paragraph.settings.paragraph.default",
+          "label": "t:sections.newsletter.blocks.paragraph.settings.paragraph.label"
+        }
+      ]
+    },
+    {
+      "type": "email_form",
+      "name": "t:sections.newsletter.blocks.email_form.name",
+      "limit": 1
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.newsletter.presets.name",
+      "blocks": [
+        {
+          "type": "heading"
+        },
+        {
+          "type": "paragraph"
+        },
+        {
+          "type": "email_form"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+<div class="disclaimer">{{ section.settings.text }}</div>
+
+{% schema %}
+{
+  "name": "GM Disclaimer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Disclaimer Text",
+      "default": "*Individual results may vary. Genius Mind is a food supplement and should not replace a varied, balanced diet and healthy lifestyle."
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Disclaimer"
+    }
+  ]
+}
+{% endschema %}

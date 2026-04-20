@@ -1,0 +1,50 @@
+<div class="offer-bar" id="offer-bar">
+  <div class="offer-bar__inner">
+    <div class="offer-bar__left">
+      <span class="offer-bar__dot"></span>
+      <span class="offer-bar__text">
+        <strong>{{ section.settings.sale_label }}</strong>
+      </span>
+      <div class="offer-bar__timer">
+        <span class="offer-bar__time-block"><span id="countdown-h">00</span><small>h</small></span>
+        <span class="offer-bar__time-sep">:</span>
+        <span class="offer-bar__time-block"><span id="countdown-m">00</span><small>m</small></span>
+        <span class="offer-bar__time-sep">:</span>
+        <span class="offer-bar__time-block"><span id="countdown-s">00</span><small>s</small></span>
+      </div>
+      <span class="offer-bar__text offer-bar__text--secondary">{{ section.settings.save_text }}</span>
+    </div>
+    <a href="{{ settings.product_url }}" class="offer-bar__cta">{{ section.settings.cta_text }}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "GM Offer Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "sale_label",
+      "label": "Sale Label",
+      "default": "Flash Sale Ends In:"
+    },
+    {
+      "type": "text",
+      "id": "save_text",
+      "label": "Save Text",
+      "default": "Save up to \u00a315"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Text",
+      "default": "Shop the Sale"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Offer Bar"
+    }
+  ]
+}
+{% endschema %}

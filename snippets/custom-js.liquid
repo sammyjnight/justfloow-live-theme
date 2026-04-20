@@ -1,0 +1,166 @@
+<script>
+  $(".custom-sub-options").click(function(){
+    if(!$(this).hasClass("active")){
+      $(".custom-sub-options").removeClass("active");
+      $(this).addClass("active");
+      $(".custom-options-main-wrapper").hide();
+      $(this).find(".custom-options-main-wrapper").show();
+      let vid = $(this).find(".custom-variant-input:checked").val();
+      let available = $(this).find(".custom-variant-input:checked").attr("data-available");
+      if(available == "sold"){
+        $(".custom-sub-btn").addClass("sold");
+      }
+      else{
+        $(".custom-sub-btn").removeClass("sold");
+      }
+      if($(this).attr("data-title") == "sub"){
+        $(".custom-sub-meta").removeClass("active");
+        $(`.custom-sub-meta[data-id="${vid}"]`).addClass("active");
+        $(".custom-sub-btn").addClass("sub");
+      }
+      else{
+        $(".custom-one-meta").removeClass("active");
+        $(`.custom-one-meta[data-id="${vid}"]`).addClass("active");
+        $(".custom-sub-btn").removeClass("sub");
+      }
+    }
+  })
+  $(document).on("change", ".custom-variant-input", function(){
+    let opt = $(".custom-sub-options.active").attr("data-title");
+    let vid = $(this).val();
+    let available = $(this).attr("data-available");
+    if(available == "sold"){
+      $(".custom-sub-btn").addClass("sold");
+    }
+    else{
+      $(".custom-sub-btn").removeClass("sold");
+    }
+    if(opt == "sub"){
+      $(".custom-sub-meta").removeClass("active");
+      $(`.custom-sub-meta[data-id="${vid}"]`).addClass("active");
+    }
+    else{
+      $(".custom-one-meta").removeClass("active");
+      $(`.custom-one-meta[data-id="${vid}"]`).addClass("active");
+    }
+  })
+
+  $(document).on("change", ".custom-sub-freq", function(){
+    let savePrice = $(this).find("option:selected").attr("data-save-price");
+    let saveComparePrice = $(this).find("option:selected").attr("data-save-compare-price");
+    $(this).parents(".custom-sub-meta-wrapper").find(".custom-sub-price").text(savePrice);
+    $(this).parents(".custom-sub-meta-wrapper").find(".custom-sub-compare-price").text(saveComparePrice);
+  })
+
+  $(document).on("click", ".custom-sub-btn", function(){
+    let arr = [];
+    let opt = $(".custom-sub-options.active").attr("data-title");
+    let id = $(".custom-sub-options.active .custom-variant-input:checked").val();
+    let qty = 1;
+    if($(".product__info-wrapper .quantity__input").length > 0){
+      qty = parseInt($(".product__info-wrapper .quantity__input").val());
+    }
+    if(opt == "sub"){
+      let sellingPlan = $(".custom-sub-meta.active .custom-sub-freq").val();
+      arr.push({ 'id': id, 'quantity': qty, 'selling_plan': sellingPlan });
+    }
+    else{
+      arr.push({ 'id': id, 'quantity': qty });
+    }
+    AddProductsToCart(arr, $(this));
+  })
+
+    function AddProductsToCart(productsArr, $this) {
+  $this.addClass("load");
+
+  const formData = {
+    'items': productsArr,
+    sections: "cart-drawer,cart-icon-bubble"
+  };
+
+  fetch(window.Shopify.routes.root + 'cart/add.js', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Requested-With': 'xmlhttprequest'
+    },
+    body: JSON.stringify(formData)
+  })
+  .then(response => {
+    return response.json();
+  })
+  .then(res => {
+    console.log("response", res);
+
+    const monster_active = !!document.querySelector('script[src*="/cart_renderer."]');
+    if (monster_active) {
+      if (window.openCart) {
+        monster_refresh();
+      } else {
+        setTimeout(() => {
+          monster_refresh();
+        }, 2000);
+      }
+    } else {
+      if (res.status) {
+        console.log(res);
+      } else {
+        const cartParsedData = new DOMParser().parseFromString(res.sections['cart-drawer'], 'text/html');
+        const cartBubbleParsedData = new DOMParser().parseFromString(res.sections['cart-icon-bubble'], 'text/html');
+
+        $("cart-drawer.drawer").removeClass("is-empty");
+        $(".drawer__inner").html($(cartParsedData).find(".drawer__inner").html());
+        $("#cart-icon-bubble").html($(cartBubbleParsedData).find(".shopify-section").html());
+        $(".cart-count-bubble").trigger("click");
+      }
+    }
+  })
+  .catch((error) => {
+    console.error('Error:', error);
+  })
+  .finally(() => {
+    $this.removeClass("load");
+  });
+}
+
+
+// function AddProductsToCart(productsArr, $this){
+//   $this.addClass("load");
+//   let formData = {
+//     'items': productsArr,
+//     sections: "cart-drawer,cart-icon-bubble"
+//   };
+//   fetch(window.Shopify.routes.root + 'cart/add.js', {
+//     method: 'POST',
+//     headers: {
+//       'Content-Type': 'application/json',
+//       'X-Requested-With': 'xmlhttprequest'
+//     },
+//     body: JSON.stringify(formData)
+//   })
+//   .then(response => {
+//     return response.json();
+//   })
+//   .then(res => {
+//     console.log("response", res);
+//     if(res.status){
+//       console.log(res);
+//     }
+//     else{
+//       const cartParsedData = new DOMParser().parseFromString(res.sections['cart-drawer'], 'text/html');
+//       const cartBubbleParsedData = new DOMParser().parseFromString(res.sections['cart-icon-bubble'], 'text/html');
+//       $("cart-drawer.drawer").removeClass("is-empty");
+//       $(".drawer__inner").html($(cartParsedData).find(".drawer__inner").html());
+//       $("#cart-icon-bubble").html($(cartBubbleParsedData).find(".shopify-section").html());
+//       $(".cart-count-bubble").trigger("click");
+//     }
+//   })
+//   .catch((error) => {
+//     console.error('Error:', error);
+//   })
+//   .finally(() => {
+//     $this.removeClass("load");
+//   });
+// }
+    
+</script>

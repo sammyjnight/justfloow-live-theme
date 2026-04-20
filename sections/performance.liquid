@@ -1,0 +1,531 @@
+<style>
+  .performance {
+    width: 100%;
+    height: auto;
+    padding: 40px 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  .performance .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 100px;
+    box-sizing: border-box;
+  }
+  .performance h2 {
+    font-family: Figtree;
+    font-size: 45px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 58px;
+    letter-spacing: -1px;
+    margin: 0;
+    padding-bottom: 40px;
+  }
+  .performance .performace_mobile_inner {
+    display: none;
+  }
+  .performance .performace_desktop_inner {
+   display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    justify-items: center;
+    align-items: center;
+  }
+  .performance img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .performance h4 {
+    font-family: "EB Garamond";
+    font-size: 16px;
+    /* font-style: italic; */
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -0.4px;
+    margin: 0;
+  }
+  .performance h3 {
+    margin: 0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    font-family: Figtree;
+    font-size: 33px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 44px; /* 133.333% */
+    letter-spacing: -0.4px;
+    position: relative;
+    width: 100%;
+  }
+  .performance h5 {
+    font-family: Figtree;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 0;
+  }
+  .performance .performance_col:last-child .performance_single {
+    /* padding-left: 50px; */
+  }
+  .performance .performance_single {
+    margin-top: 50px;
+    /* max-width: 344px; */
+  }
+  .performance .performance_col:last-child .performance_single:first-child {
+    margin: 0;
+  }
+  .performance .first {
+    position: absolute;
+    right: -55px;
+    top: 0;
+    translate: 0 -44%;
+  }
+  .performance .second {
+    position: absolute;
+    left: -65px;
+    top: 120px;
+    translate: -50% 0;
+  }
+  .performance .third {
+    position: absolute;
+    left: -88px;
+    top: 110px;
+    translate: -50% 0;
+  }
+  @media screen and (max-width: 1023px) {
+    .performance .container {
+      padding: 0 50px;
+    }
+    .performance_column-header {
+      display: block;
+      text-align: center;
+      margin-bottom: 20px;
+     
+  }
+     .performance_column-header h4 {
+        max-width: 700px;
+        margin: 0 auto ;
+     }
+    h2.h2-mob {
+    display: none;
+}
+    .performance .performace_desktop_inner {
+      display: none;
+    }
+    .performance .performace_mobile_inner {
+      display: flex;
+      flex-direction: column;
+    }
+    .performance .performance_column:last-child {
+      display: flex;
+      justify-content: center;
+      /* align-items: center; */
+      gap: 30px;
+    }
+    .performance .performance_single_column {
+      background: #fff;
+      flex:1;
+      padding: 40px 20px;
+    }
+    .performance h3,
+    .performance h5 {
+      color: #121212 !important;
+    } 
+    .performance h2.first {
+      display: none;
+    }
+    .performance img {
+    width: 40%;
+    margin: 0 auto 30px;
+    display: block;
+}
+  }
+  
+  @media screen and (max-width: 991px) { 
+    .performance {
+      padding: 50px 0;
+    }
+    .performance .container {
+      padding: 0 25px;
+    }
+  }
+    @media screen and (max-width: 767px) { 
+    .performance .performance_column:last-child {
+      flex-direction: column;
+    }
+        .performance img {
+        width: 100%;
+          max-width:325px
+}
+      .performance h2 {
+        text-align: center;
+        font-size: 40px;
+line-height: 44px;
+letter-spacing: -0.4px;
+      }
+       .performance h4 {
+        text-align: center;
+         font-size: 21px;
+line-height: 1.4; 
+letter-spacing: -0.4px;
+      }
+      .performance h5,
+      .performance h3 {
+        text-align: center;
+        justify-content:center;
+      }
+  }
+  h3.performance_top {
+    gap: 15px;
+}
+</style>
+{% style %}
+  #performance-{{ section.id }} {
+    {% if section.settings.bg_image != blank %}
+    background-image: url('{{section.settings.bg_image | img_url: 'master'}}');
+    {% else %}
+       bacground-color: {{section.settings.bg_color}};
+      {% endif %}
+  }
+  #performance-{{ section.id }} h4,
+  #performance-{{ section.id }} h3,
+  #performance-{{ section.id }} h5,
+  #performance-{{ section.id }} h2 {
+    color: {{section.settings.font_color}};
+  }
+    @media screen and (min-width: 1200px) {
+  .performance .performace_desktop_inner {
+    gap: 50px;
+  }
+    }
+    #performance-{{ section.id }} {
+    padding-top:{{ section.settings.padding_top_desktop }}px;
+    padding-bottom:{{ section.settings.padding_bottom_desktop }}px;
+    margin-top:{{ section.settings.margin_top_desktop }}px;
+    margin-bottom:{{ section.settings.margin_bottom_desktop }}px;
+  }
+
+  @media screen and (max-width: 650px) {
+   #performance-{{ section.id }} {
+      padding-top:{{ section.settings.padding_top_mobile }}px !important;
+      padding-bottom:{{ section.settings.padding_bottom_mobile }}px !important;
+      margin-top:{{ section.settings.margin_top_mobile }}px !important;
+      margin-bottom:{{ section.settings.margin_bottom_mobile }}px !important;
+    }
+    }
+{% endstyle %}
+<section class="performance" id="performance-{{ section.id }}">
+  <div class="page-width">
+    {% if section.settings.headline != blank %}
+      <h2 class="h2-mob">{{ section.settings.headline }}</h2>
+    {% endif %}
+    <div class="performace_desktop_inner">
+      <div class="performance_col">
+        {% if section.settings.desc != blank %}
+          <h4>
+            {{ section.settings.desc }}</h4>
+        {% endif %}
+        <div class="performance_single">
+          {% if section.settings.headline1 != blank %}
+            <h3 class="performance_top">
+            {% if section.settings.svg1 != blank %}
+                {{  section.settings.svg1  }}
+                   {% endif %}
+              {{ section.settings.headline1 }}
+            </h3>
+          {% endif %}
+          {% if section.settings.desc1 != blank %}
+            <h5>
+              {{ section.settings.desc1 }}
+            </h5>
+          {% endif %}
+        </div>
+      </div>
+      {% if section.settings.image != blank %}
+        <div class="performance_col"><img src="{{ section.settings.image | img_url: 'master' }}"></div>
+      {% endif %}
+      <div class="performance_col">
+        <div class="performance_single">
+          {% if section.settings.headline2 != blank %}
+            <h3 class="performance_top">
+            {% if section.settings.svg2 != blank %}
+                {{  section.settings.svg2  }}
+                   {% endif %}
+              {{ section.settings.headline2 }}
+            </h3>
+          {% endif %}
+          {% if section.settings.desc2 != blank %}
+            <h5>
+              {{ section.settings.desc2 }}
+            </h5>
+          {% endif %}
+        </div>
+        <div class="performance_single">
+          {% if section.settings.headline3 != blank %}
+            <h3 class="performance_top">
+              {% if section.settings.svg3 != blank %}
+                {{  section.settings.svg3  }}
+                   {% endif %}
+              {{ section.settings.headline3 }}
+            </h3>
+          {% endif %}
+          {% if section.settings.desc3 != blank %}
+            <h5>
+              {{ section.settings.desc3 }}
+            </h5>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="performace_mobile_inner">
+      <div class="performance_column">
+          <div class="performance_column-header">
+              {% if section.settings.mobile_headline != blank %}
+                <h2 class="h2-des">{{ section.settings.mobile_headline }}</h2>
+              {% endif %}
+              {% if section.settings.desc != blank %}
+                <h4>{{ section.settings.desc }}</h4>
+              {% endif %}
+             </div>
+        {% if section.settings.image != blank %}
+          <div class="performance_col"><img src="{{ section.settings.image | img_url: 'master' }}"></div>
+        {% endif %}
+      </div>
+      <div class="performance_column">
+        <div class="performance_single_column">
+          {% if section.settings.headline1 != blank %}
+            <h3>
+              1. {{ section.settings.headline1 }}
+            </h3>
+          {% endif %}
+          {% if section.settings.desc1 != blank %}
+            <h5>
+              {{ section.settings.desc1 }}
+            </h5>
+          {% endif %}
+        </div>
+        <div class="performance_single_column">
+          {% if section.settings.headline2 != blank %}
+            <h3>
+              2. {{ section.settings.headline2 }}
+            </h3>
+          {% endif %}
+          {% if section.settings.desc2 != blank %}
+            <h5>
+              {{ section.settings.desc2 }}
+            </h5>
+          {% endif %}
+        </div>
+        <div class="performance_single_column">
+          {% if section.settings.headline3 != blank %}
+            <h3>
+              3. {{ section.settings.headline3 }}
+            </h3>
+          {% endif %}
+          {% if section.settings.desc3 != blank %}
+            <h5>
+              {{ section.settings.desc3 }}
+            </h5>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+  {
+    "name": "Performance",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "bg_image",
+        "label": "BG Image"
+      },
+      {
+        "type": "text",
+        "id": "headline",
+        "label": "Headline",
+        "default": "Own Every Hour. Every Day."
+      },
+      {
+        "type": "text",
+        "id": "mobile_headline",
+        "label": "Mobile Headline",
+        "default": "The Peak Performance System™"
+      },
+      {
+        "type": "html",
+        "id": "svg",
+        "label": "Pase svg code ( Icon )"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "desc",
+        "label": "Description",
+        "default": "Designed for those who demand more. Become the scientist of your growth with natural formulas that fuel your mind, body, and recovery—empowering you to optimize every aspect of your life."
+      },
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Mid Image"
+      },
+      {
+        "type": "html",
+        "id": "svg1",
+        "label": "Pase svg code ( Icon )"
+      },
+      {
+        "type": "text",
+        "id": "headline1",
+        "label": "Headline1",
+        "default": "Recharge"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "desc1",
+        "label": "Description1",
+        "default": "Reset mentally and physically, with the right fuel to recover quickly, so you’re stronger, sharper, and ready for your next challenge."
+      },
+      {
+        "type": "html",
+        "id": "svg2",
+        "label": "Pase svg code ( Icon )"
+      },
+      {
+        "type": "text",
+        "id": "headline2",
+        "label": "Headline2",
+        "default": "Peak"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "desc2",
+        "label": "Description2",
+        "default": "Equip your mind and body with the nutrients needed to focus longer, train harder, and surpass your goals."
+      },
+      {
+        "type": "html",
+        "id": "svg3",
+        "label": "Pase svg code ( Icon )"
+      },
+      {
+        "type": "text",
+        "id": "headline3",
+        "label": "Headline3",
+        "default": "Perform"
+      },
+      {
+        "type": "inline_richtext",
+        "id": "desc3",
+        "label": "Description3",
+        "default": "Commit to your daily performance and recovery rituals and evolve into a fine-tuned, high-performing machine, day by day."
+      },
+       {
+        "type": "color",
+        "id": "bg_color",
+        "label": "BackGround Color",
+        "default": "#000"
+      },
+      {
+        "type": "color",
+        "id": "font_color",
+        "label": "Text Color",
+        "default": "#FDFDFD"
+      },
+        {
+      "type":"header",
+      "content":"Section Spacing Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top Desktop",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom Desktop",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Top Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top Mobile",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom Mobile",
+      "default": 30
+     },
+     {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Top Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Bottom Mobile",
+      "default": 0
+    }
+    ],
+    "presets": [
+      {
+        "name": "Performance"
+      }
+    ]
+  }
+{% endschema %}

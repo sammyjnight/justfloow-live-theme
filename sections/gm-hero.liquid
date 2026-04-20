@@ -1,0 +1,534 @@
+{{ 'genius-mind-lander.css' | asset_url | stylesheet_tag }}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<section class="hero">
+  <div class="hero__glow-1"></div>
+  <div class="hero__glow-2"></div>
+  <div class="container">
+    <div class="hero__grid">
+      <!-- Left: Image Carousel -->
+      <div class="hero__carousel-col">
+        <div class="hero-carousel">
+          <div class="hero-carousel__track">
+            {% assign hero_image_index = 0 %}
+            {% for block in section.blocks %}
+              {% if block.type == 'carousel_image' %}
+                {% assign hero_image_index = hero_image_index | plus: 1 %}
+                <div class="hero-carousel__slide{% if forloop.first %} active{% endif %}" data-slide-index="{{ forloop.index0 }}">
+                  {% if block.settings.image != blank %}
+                    <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.alt }}" class="hero-carousel__img" loading="lazy" />
+                  {% else %}
+                    {% case hero_image_index %}
+                      {% when 1 %}
+                        {% assign hero_default_img = 'hero-bundle.png' %}
+                      {% when 2 %}
+                        {% assign hero_default_img = 'hero-single.png' %}
+                      {% when 3 %}
+                        {% assign hero_default_img = 'hero-lifestyle.png' %}
+                      {% when 4 %}
+                        {% assign hero_default_img = 'hero-label.png' %}
+                      {% else %}
+                        {% assign hero_default_img = 'hero-bundle.png' %}
+                    {% endcase %}
+                    <img src="{{ hero_default_img | asset_url }}" alt="{{ block.settings.alt }}" class="hero-carousel__img" loading="lazy" />
+                  {% endif %}
+                </div>
+              {% elsif block.type == 'carousel_comparison' %}
+                <div class="hero-carousel__slide{% if forloop.first %} active{% endif %}" data-slide-index="{{ forloop.index0 }}">
+                  <div class="hero-comp-slide">
+                    <div class="hero-comp-slide__card">
+                      <div class="hero-comp-slide__header">
+                        <span class="hero-comp-slide__eyebrow">{{ block.settings.eyebrow }}</span>
+                        <h3 class="hero-comp-slide__title">{{ block.settings.title }}</h3>
+                      </div>
+                      <div class="hero-comp-slide__rows">
+                        <div class="hero-comp-slide__row">
+                          <span class="hero-comp-slide__name">Ginkgo Biloba</span>
+                          <span class="hero-comp-slide__gm">120mg<small>50:1 Extract</small></span>
+                          <span class="hero-comp-slide__other">60-80mg</span>
+                          <span class="hero-comp-slide__diff">+50%</span>
+                        </div>
+                        <div class="hero-comp-slide__row">
+                          <span class="hero-comp-slide__name">Bacopa Monnieri</span>
+                          <span class="hero-comp-slide__gm">80mg<small>11:1 Extract</small></span>
+                          <span class="hero-comp-slide__other">150mg</span>
+                          <span class="hero-comp-slide__diff">11x</span>
+                        </div>
+                        <div class="hero-comp-slide__row">
+                          <span class="hero-comp-slide__name">Panax Ginseng</span>
+                          <span class="hero-comp-slide__gm">100mg<small>20:1 Extract</small></span>
+                          <span class="hero-comp-slide__other">50-100mg</span>
+                          <span class="hero-comp-slide__diff">5x</span>
+                        </div>
+                        <div class="hero-comp-slide__row">
+                          <span class="hero-comp-slide__name">Lion's Mane</span>
+                          <span class="hero-comp-slide__gm">80mg<small>4:1 Extract</small></span>
+                          <span class="hero-comp-slide__other">250mg</span>
+                          <span class="hero-comp-slide__diff">4x</span>
+                        </div>
+                        <div class="hero-comp-slide__row">
+                          <span class="hero-comp-slide__name">Vitamin B12</span>
+                          <span class="hero-comp-slide__gm">500&micro;g<small>Methylcobalamin</small></span>
+                          <span class="hero-comp-slide__other">10-50&micro;g</span>
+                          <span class="hero-comp-slide__diff">+900%</span>
+                        </div>
+                        <div class="hero-comp-slide__row">
+                          <span class="hero-comp-slide__name">Phosphatidylserine</span>
+                          <span class="hero-comp-slide__gm">35mg<small></small></span>
+                          <span class="hero-comp-slide__other">&mdash;</span>
+                          <span class="hero-comp-slide__diff">Only us</span>
+                        </div>
+                        <div class="hero-comp-slide__row">
+                          <span class="hero-comp-slide__name">Sage Extract</span>
+                          <span class="hero-comp-slide__gm">75mg<small>4:1 Extract</small></span>
+                          <span class="hero-comp-slide__other">&mdash;</span>
+                          <span class="hero-comp-slide__diff">Only us</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="hero-carousel__dots" id="hero-dots">
+            {% assign slide_count = 0 %}
+            {% for block in section.blocks %}
+              {% if block.type == 'carousel_image' or block.type == 'carousel_comparison' %}
+                <button class="hero-carousel__dot{% if slide_count == 0 %} active{% endif %}" data-dot="{{ slide_count }}" aria-label="Slide {{ slide_count | plus: 1 }}"></button>
+                {% assign slide_count = slide_count | plus: 1 %}
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="hero-carousel__thumbs" id="hero-thumbs">
+            {% assign thumb_image_index = 0 %}
+            {% for block in section.blocks %}
+              {% if block.type == 'carousel_image' %}
+                {% assign thumb_image_index = thumb_image_index | plus: 1 %}
+                <button class="hero-carousel__thumb{% if forloop.first %} active{% endif %}" data-thumb="{{ forloop.index0 }}">
+                  {% if block.settings.image != blank %}
+                    <img src="{{ block.settings.image | image_url: width: 200 }}" alt="{{ block.settings.alt }}" />
+                  {% else %}
+                    {% case thumb_image_index %}
+                      {% when 1 %}
+                        {% assign thumb_default_img = 'hero-bundle.png' %}
+                      {% when 2 %}
+                        {% assign thumb_default_img = 'hero-single.png' %}
+                      {% when 3 %}
+                        {% assign thumb_default_img = 'hero-lifestyle.png' %}
+                      {% when 4 %}
+                        {% assign thumb_default_img = 'hero-label.png' %}
+                      {% else %}
+                        {% assign thumb_default_img = 'hero-bundle.png' %}
+                    {% endcase %}
+                    <img src="{{ thumb_default_img | asset_url }}" alt="{{ block.settings.alt }}" />
+                  {% endif %}
+                </button>
+              {% elsif block.type == 'carousel_comparison' %}
+                <button class="hero-carousel__thumb{% if forloop.first %} active{% endif %}" data-thumb="{{ forloop.index0 }}">
+                  <div class="hero-comp-thumb">VS</div>
+                </button>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Product Offer -->
+      <div class="hero__offer-col">
+        <!-- Reviews badge -->
+        <div class="hero__review-row">
+          <span class="hero__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="hero__review-text">{{ section.settings.review_text }}</span>
+          <span class="hero__review-sep">|</span>
+          <span class="hero__review-text">{{ section.settings.customers_text }}</span>
+        </div>
+
+        <h1 class="hero__title">{{ section.settings.title_line1 }}<br /><span>{{ section.settings.title_line2 }}</span></h1>
+
+        <p class="hero__subtitle">{{ section.settings.subtitle }}</p>
+
+        <div class="hero__meta-row">
+          <span class="hero__meta-tag">{{ section.settings.meta_tag_1 }}</span>
+          <span class="hero__meta-sep">|</span>
+          <span class="hero__meta-tag">{{ section.settings.meta_tag_2 }}</span>
+        </div>
+
+        <!-- Subscribe & Save -->
+        <div class="hero__subscribe">
+          <div class="hero__subscribe-header">{{ section.settings.subscribe_header }}</div>
+
+          <div class="hero__subscribe-options">
+            <!-- 90-Day Card -->
+            <button class="hero__sub-card hero__sub-card--recommended selected" id="plan-90" data-plan="90-day" data-price="{{ section.settings.plan_90_price }}" data-suffix="{{ section.settings.plan_90_suffix }}">
+              <span class="hero__sub-top-tag">{{ section.settings.plan_90_top_tag }}</span>
+              <span class="hero__sub-badge">{{ section.settings.plan_90_badge }}</span>
+              <div class="hero__sub-head">
+                <span class="hero__option-radio active"></span>
+                <div class="hero__sub-title">
+                  <span class="hero__sub-name">{{ section.settings.plan_90_name }}</span>
+                  <span class="hero__sub-save">({{ section.settings.plan_90_save }})</span>
+                </div>
+                <div class="hero__sub-price-col">
+                  <div class="hero__sub-price">&pound;{{ section.settings.plan_90_price }}<span class="hero__sub-price-suffix">{{ section.settings.plan_90_suffix }}</span></div>
+                </div>
+              </div>
+              <div class="hero__sub-billing-row">
+                <span class="hero__sub-billing">{{ section.settings.plan_90_billing }}</span>
+                <span class="hero__sub-per-serving">{{ section.settings.plan_90_per_serving }}</span>
+              </div>
+              <div class="hero__sub-perks" id="perks-90">
+                <div class="hero__sub-perks-divider"></div>
+                {% for block in section.blocks %}
+                  {% if block.type == 'perk' %}
+                    <div class="hero__sub-perk">
+                      <span class="hero__sub-perk-emoji">{{ block.settings.emoji }}</span>
+                      <span>{{ block.settings.text }}</span>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </button>
+
+            <!-- 30-Day Card -->
+            <button class="hero__sub-card" id="plan-30" data-plan="30-day" data-price="{{ section.settings.plan_30_price }}" data-suffix="{{ section.settings.plan_30_suffix }}">
+              <div class="hero__sub-head">
+                <span class="hero__option-radio"></span>
+                <div class="hero__sub-title">
+                  <span class="hero__sub-name">{{ section.settings.plan_30_name }}</span>
+                  <span class="hero__sub-save">({{ section.settings.plan_30_save }})</span>
+                </div>
+                <div class="hero__sub-price-col">
+                  <div class="hero__sub-price">&pound;{{ section.settings.plan_30_price }}<span class="hero__sub-price-suffix">{{ section.settings.plan_30_suffix }}</span></div>
+                </div>
+              </div>
+              <div class="hero__sub-billing-row">
+                <span class="hero__sub-billing">{{ section.settings.plan_30_billing }}</span>
+                <span class="hero__sub-per-serving">{{ section.settings.plan_30_per_serving }}</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="hero__otp">
+            <a href="{{ settings.product_url }}" class="hero__otp-link">{{ section.settings.otp_text }}</a>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <a href="{{ settings.product_url }}" class="btn btn--primary hero__main-cta" id="hero-cta">
+          {{ section.settings.cta_prefix }} &pound;<span id="cta-price">{{ section.settings.plan_90_price }}</span><span id="cta-suffix">{{ section.settings.plan_90_suffix }}</span>
+        </a>
+
+        <!-- Trust signals -->
+        <div class="hero__trust-row">
+          <span>{{ section.settings.trust_1 }}</span>
+          <span>{{ section.settings.trust_2 }}</span>
+          <span>{{ section.settings.trust_3 }}</span>
+        </div>
+
+        <!-- Info dropdown accordions -->
+        <div class="hero__dropdowns">
+          {% for block in section.blocks %}
+            {% if block.type == 'dropdown' %}
+              <div class="hero__dropdown{% if forloop.first %} open{% endif %}" data-hero-dropdown>
+                <button class="hero__dropdown-trigger">
+                  <span>{{ block.settings.title }}</span>
+                  <span class="hero__dropdown-icon">{% if forloop.first %}&minus;{% else %}+{% endif %}</span>
+                </button>
+                <div class="hero__dropdown-body">
+                  <div class="hero__dropdown-inner">
+                    <p>{{ block.settings.content }}</p>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GM Hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Reviews Badge"
+    },
+    {
+      "type": "text",
+      "id": "review_text",
+      "label": "Review Text",
+      "default": "4.6 from 673 Reviews"
+    },
+    {
+      "type": "text",
+      "id": "customers_text",
+      "label": "Customers Text",
+      "default": "100K+ customers"
+    },
+    {
+      "type": "header",
+      "content": "Title & Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "title_line1",
+      "label": "Title Line 1",
+      "default": "Genius Mind Nootropic:"
+    },
+    {
+      "type": "text",
+      "id": "title_line2",
+      "label": "Title Line 2 (accent)",
+      "default": "Brain Supplement"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "16 clinically-dosed ingredients in one capsule \u2013 designed to replace the need for 5+ separate supplements while supporting focus, energy, memory, and cognitive performance."
+    },
+    {
+      "type": "header",
+      "content": "Meta Tags"
+    },
+    {
+      "type": "text",
+      "id": "meta_tag_1",
+      "label": "Meta Tag 1",
+      "default": "Nootropic Brain Supplement"
+    },
+    {
+      "type": "text",
+      "id": "meta_tag_2",
+      "label": "Meta Tag 2",
+      "default": "60 Capsules per Bottle"
+    },
+    {
+      "type": "header",
+      "content": "Subscribe & Save"
+    },
+    {
+      "type": "text",
+      "id": "subscribe_header",
+      "label": "Section Header",
+      "default": "Subscribe & Save:"
+    },
+    {
+      "type": "header",
+      "content": "90-Day Plan"
+    },
+    {
+      "type": "text",
+      "id": "plan_90_name",
+      "label": "Plan Name",
+      "default": "90-Day Supply"
+    },
+    {
+      "type": "text",
+      "id": "plan_90_save",
+      "label": "Save Label",
+      "default": "Save 20%"
+    },
+    {
+      "type": "text",
+      "id": "plan_90_price",
+      "label": "Price",
+      "default": "19.99"
+    },
+    {
+      "type": "text",
+      "id": "plan_90_suffix",
+      "label": "Price Suffix",
+      "default": "/mo"
+    },
+    {
+      "type": "text",
+      "id": "plan_90_billing",
+      "label": "Billing Text",
+      "default": "Billed \u00a359.99 GBP every 12 weeks"
+    },
+    {
+      "type": "text",
+      "id": "plan_90_per_serving",
+      "label": "Per Serving",
+      "default": "\u00a30.67 / SERVING"
+    },
+    {
+      "type": "text",
+      "id": "plan_90_top_tag",
+      "label": "Top Tag",
+      "default": "SAVE 20% + FREE GIFTS"
+    },
+    {
+      "type": "text",
+      "id": "plan_90_badge",
+      "label": "Badge",
+      "default": "Best Value"
+    },
+    {
+      "type": "header",
+      "content": "30-Day Plan"
+    },
+    {
+      "type": "text",
+      "id": "plan_30_name",
+      "label": "Plan Name",
+      "default": "30-Day Supply"
+    },
+    {
+      "type": "text",
+      "id": "plan_30_save",
+      "label": "Save Label",
+      "default": "Save 10%"
+    },
+    {
+      "type": "text",
+      "id": "plan_30_price",
+      "label": "Price",
+      "default": "22.49"
+    },
+    {
+      "type": "text",
+      "id": "plan_30_suffix",
+      "label": "Price Suffix",
+      "default": "/mo"
+    },
+    {
+      "type": "text",
+      "id": "plan_30_billing",
+      "label": "Billing Text",
+      "default": "Billed \u00a322.49 GBP every 4 weeks"
+    },
+    {
+      "type": "text",
+      "id": "plan_30_per_serving",
+      "label": "Per Serving",
+      "default": "\u00a30.75 / SERVING"
+    },
+    {
+      "type": "header",
+      "content": "One-Time Purchase"
+    },
+    {
+      "type": "text",
+      "id": "otp_text",
+      "label": "OTP Link Text",
+      "default": "One Time Purchase \u00a324.99"
+    },
+    {
+      "type": "header",
+      "content": "CTA Button"
+    },
+    {
+      "type": "text",
+      "id": "cta_prefix",
+      "label": "CTA Prefix",
+      "default": "Add to Cart \u2013"
+    },
+    {
+      "type": "header",
+      "content": "Trust Signals"
+    },
+    {
+      "type": "text",
+      "id": "trust_1",
+      "label": "Trust Signal 1",
+      "default": "\ud83d\udee1\ufe0f 90-Day Money Back"
+    },
+    {
+      "type": "text",
+      "id": "trust_2",
+      "label": "Trust Signal 2",
+      "default": "\ud83d\ude9a Free UK Shipping over \u00a340"
+    },
+    {
+      "type": "text",
+      "id": "trust_3",
+      "label": "Trust Signal 3",
+      "default": "\u26a1 Same-Day Dispatch"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "carousel_image",
+      "name": "Carousel Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt Text",
+          "default": "Product image"
+        }
+      ]
+    },
+    {
+      "type": "carousel_comparison",
+      "name": "Carousel Comparison Slide",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "default": "Clinical Comparison"
+        },
+        {
+          "type": "html",
+          "id": "title",
+          "label": "Title",
+          "default": "Genius Mind vs <span>Others</span>"
+        }
+      ]
+    },
+    {
+      "type": "perk",
+      "name": "90-Day Perk",
+      "settings": [
+        {
+          "type": "text",
+          "id": "emoji",
+          "label": "Emoji",
+          "default": "\ud83c\udf81"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Perk Text",
+          "default": "Free Mystery Gift"
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "Info Dropdown",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Ingredients"
+        },
+        {
+          "type": "textarea",
+          "id": "content",
+          "label": "Content",
+          "default": "Full ingredient information here."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Hero"
+    }
+  ]
+}
+{% endschema %}

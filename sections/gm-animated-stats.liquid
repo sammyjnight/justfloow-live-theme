@@ -1,0 +1,83 @@
+<section id="stats" class="animated-stats">
+  <div class="animated-stats__blob animated-stats__blob--1"></div>
+  <div class="animated-stats__blob animated-stats__blob--2"></div>
+  <div class="animated-stats__blob animated-stats__blob--3"></div>
+  <div class="container">
+    <div class="text-center" style="margin-bottom:48px;position:relative;z-index:1">
+      <span class="eyebrow accent-text" style="display:block;margin-bottom:16px">{{ section.settings.eyebrow }}</span>
+      <h2 class="heading-lg">{{ section.settings.heading_plain }} <span class="accent-text">{{ section.settings.heading_accent }}</span></h2>
+    </div>
+    <div class="animated-stats__grid">
+      {% for block in section.blocks %}
+        <div class="animated-stat">
+          <div class="animated-stat__label">{{ block.settings.label }}</div>
+          <div class="animated-stat__value" data-countup="{{ block.settings.value }}" data-suffix="{{ block.settings.suffix }}">0{{ block.settings.suffix }}</div>
+          <p class="animated-stat__desc">{{ block.settings.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GM Animated Stats",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "BACKED BY RESULTS"
+    },
+    {
+      "type": "text",
+      "id": "heading_plain",
+      "label": "Heading (plain)",
+      "default": "Clinically Researched."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading (accent)",
+      "default": "Customer Proven."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "More Focus"
+        },
+        {
+          "type": "number",
+          "id": "value",
+          "label": "Value",
+          "default": 89
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Suffix",
+          "default": "%"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Of users reported improved concentration within 2 weeks"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Animated Stats"
+    }
+  ]
+}
+{% endschema %}

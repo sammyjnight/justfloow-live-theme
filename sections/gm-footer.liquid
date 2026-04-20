@@ -1,0 +1,72 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      {% if section.settings.logo_image != blank %}
+        <img src="{{ section.settings.logo_image | image_url: height: 32 }}" alt="{{ shop.name }}" style="height:32px;width:auto;filter: brightness(0) invert(1)" />
+      {% else %}
+        <div class="footer__logo">{{ section.settings.logo_first }}<span>{{ section.settings.logo_second }}</span></div>
+      {% endif %}
+      <div class="footer__links">
+        {% for block in section.blocks %}
+          <a href="{{ block.settings.url }}" class="footer__link">{{ block.settings.label }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="footer__bottom">{{ section.settings.copyright }}</div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "GM Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo Image (replaces text logo when set)"
+    },
+    {
+      "type": "text",
+      "id": "logo_first",
+      "label": "Logo First Part (fallback)",
+      "default": "Just"
+    },
+    {
+      "type": "text",
+      "id": "logo_second",
+      "label": "Logo Second Part",
+      "default": "Floow"
+    },
+    {
+      "type": "textarea",
+      "id": "copyright",
+      "label": "Copyright / Legal Text",
+      "default": "\u00a9 2026 JustFloow. All rights reserved.<br />*These statements have not been evaluated by the MHRA. This product is not intended to diagnose, treat, cure or prevent any disease."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Footer Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Shop"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM Footer"
+    }
+  ]
+}
+{% endschema %}

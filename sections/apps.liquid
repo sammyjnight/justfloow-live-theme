@@ -1,0 +1,106 @@
+<link rel="stylesheet" href="{{ 'App.css' | asset_url }}" media="print" fetchpriority="low" onload="this.media='all'">
+<style>
+ #custom-App-Section-{{ section.id }} .jdgm-row-media, #custom-App-Section-{{ section.id }} .jdgm-row-search, 
+  #custom-App-Section-{{ section.id }} .jdgm-subtab, #custom-App-Section-{{ section.id }} .jdgm-row-actions,
+  #custom-App-Section-{{ section.id }} .jdgm-quest,  #custom-App-Section-{{ section.id }} .jdgm-rev, #custom-App-Section-{{ section.id }} .jdgm-paginate {
+    border-top: 1px solid rgba(51, 153, 153, 0.1);
+    border-color: {{section.settings.border }}  !important;
+}
+ #custom-App-Section-{{ section.id }} .jdgm-rev[data-verified-buyer=true] .jdgm-rev__icon.jdgm-rev__icon:after,#custom-App-Section-{{ section.id }}  .jdgm-rev__buyer-badge.jdgm-rev__buyer-badge {
+    color:  {{section.settings.buyer-badge1 }} !important;
+   background-color:  {{section.settings.buyer-badge}} !important;
+}
+#custom-App-Section-{{ section.id }}  .jdgm-histogram__bar-content {
+    background-color:  {{section.settings.review_stars}} !important;
+}
+#custom-App-Section-{{ section.id }}  .jdgm-ans,#custom-App-Section-{{ section.id }}  .jdgm-rev__reply {
+    color:  {{section.settings.rev__reply}}!important;
+     background-color:  {{section.settings.jdgm-rev__reply}} !important; 
+}
+#custom-App-Section-{{ section.id }}   .jdgm-rev-widg .jdgm-star{
+     color:  {{section.settings.review_stars}};
+  }
+#custom-App-Section-{{ section.id }}   .jdgm-widget a[role="button"],#custom-App-Section-{{ section.id }}  .jm-mfp-wrap a[role="button"]{
+     color:  {{section.settings.review_button_text_color}};
+    border-color: {{section.settings.review_button_background}};
+     background-color:  {{section.settings.review_button_background}}
+  }
+</style>
+
+<div class=" {% if section.settings.include_margins %}page-width{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" id="custom-App-Section-{{ section.id }}">
+
+  {%- for block in section.blocks -%}
+    {% render block %}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.apps.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "include_margins",
+      "default": true,
+      "label": "t:sections.apps.settings.include_margins.label"
+    },
+    {
+      "type": "color",
+      "id": "review_stars",
+      "label": "Review Stars Color"
+    },
+    {
+      "type": "color",
+      "id": "jdgm-rev__reply",
+      "label": "Reply Background ",
+      "default":"#A7A7A7 "
+    },
+    {
+      "type": "color",
+      "id": "rev__reply",
+       "label": "Reply Text Color ",
+      "default":"#fff "
+    },
+    {
+      "type": "color",
+      "id": "buyer-badge",
+       "label": "Buyer badge BG Color ",
+      "default":" #00A6D2 "
+    },
+    {
+      "type": "color",
+      "id": "buyer-badge1",
+       "label": "Buyer badge Text Color ",
+      "default":" #fff "
+    },
+    {
+      "type": "color",
+      "id": "border",
+       "label": "Border Color ",
+      "default":" #00A6D2 "
+    },
+    {
+      "type": "color",
+      "id": "review_button_background",
+      "label": "Review  button background"
+    },
+    {
+      "type": "color",
+      "id": "review_button_text_color",
+      "label": "Review count button text_color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.apps.presets.name"
+    }
+  ]
+}
+{% endschema %}

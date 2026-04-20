@@ -1,0 +1,397 @@
+{%- style -%}
+  /* ~~~~~  Custom Image Banner Style  ~~~~~ */
+    .car_main{
+        width: 100%;
+        position: relative;
+    }
+    a.icon-btn.icon-btn-inverse.button.btn-width {
+    width: auto;
+    min-width: auto;
+}
+    .car_banner_content {
+    padding: 30px;
+    width: 100%;
+    max-width: 550px;
+    position: absolute;
+    bottom: 70px;
+    left: 70px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+      height: fit-content;
+}
+ 
+@media screen and (min-width: 1367px) {
+    .car_banner_content{
+      left: 50px;
+      bottom: 110px;
+      padding: 40px;
+    }
+}
+   .car_banner_content>*+* {
+    margin-top: 8px;
+}
+.car_main__text {
+    /* color: #dfcaa2; */
+    margin: 0px !important;
+}
+.car_main h2 {
+    margin:  0;
+}
+ .car_main img {
+    width: 100%;
+    display: block;
+}
+@media (max-width:749px) {
+  .car_main{
+      height: auto;
+      /* background-color: #111; */
+      /* padding-bottom: 10px; */
+  }
+ .car_banner_content {
+       margin: 0 auto;
+        max-width: 95%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) !important;
+    }
+ .section-{{ section.id }}-padding .car_banner_content.text-float {
+    max-width: 100%;
+    position: unset !important;
+    transform: unset !important;
+    width: 100%;
+    padding: 30px 0;
+}
+  .car_img.page-width {
+    background-color: rgb(var(--color-background));
+}
+}
+
+@media screen and (max-width: 749px) {
+  .car_img1{
+      display:none !important;
+    }
+}
+  .section-{{ section.id }}-padding {
+    margin-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    margin-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+  .car_main .page-width  {
+       position: relative;    display: block;    width: 100%;    height: 100%;
+    }
+    .car_img2{
+      display:none !important;
+    }
+    .section-{{ section.id }}-padding {
+      margin-top: {{ section.settings.padding_top }}px;
+      margin-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  .custom-btn{
+    color: var(--Black-900, #121212);
+    font-feature-settings: 'liga' off, 'clig' off;
+    font-family: Figtree;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: bold;
+    line-height: 28px; /* 175% */
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-start;
+    border-bottom: 1px solid var(--Black-900, #000);
+    padding-bottom: 3px;
+        text-decoration: unset;
+  }
+  @media screen and (min-width: 750px) and (max-width: 1366px) {
+  .car_banner_content {
+    padding: 30px;
+    width: 100%;
+    max-width: 505px;
+    bottom: 30px;
+    left: 50px;
+}
+    .car_main__text {
+    font-size: 16px;
+}
+    .car_main h2 {
+    font-size: calc(var(--font-heading-scale)* 3rem);
+}
+   .car_banner_content .subtitle {
+      font-size: 1.6rem;
+      line-height: calc(1 + .3 / var(--font-body-scale));
+    }
+  }
+{%- endstyle -%}
+<div class="car_main  section-{{ section.id }}-padding gradient color-{{ section.settings.section_color_scheme }}">
+        <div class="car_img   "
+          >
+          {%- if section.settings.image != blank -%}
+            <img  class="car_img1"src="{{  section.settings.image | img_url: "master"}} width="100%" height="100%" ">
+            {%- else -%}
+              {{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+           {%- if section.settings.image2 != blank -%}
+              <img  class="car_img2"src="{{  section.settings.image2 | img_url: "master"}} width="100%" height="100%" ">
+          {%- endif -%}
+          
+        </div>
+  <div class="page-width"> 
+        <div class="car_banner_content {% if section.settings.text-float %} text-float {% endif %} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+           {%- for block in section.blocks -%}
+              {% case block.type %}
+                {%- when 'heading' -%}
+                  <h2
+                    class="image-with-text__heading inline-richtext {{ block.settings.heading_size }}"
+                    {{ block.shopify_attributes }}
+                  >
+                    {{ block.settings.heading }}
+                  </h2>
+                 {%- when 'caption' -%}
+                  <p
+                    class="car_main__text image-with-text__text--caption {{ block.settings.text_style }} {{ block.settings.text_style }}--{{ block.settings.text_size }} {{ block.settings.text_style }}"
+                    {{ block.shopify_attributes }}
+                  >
+                    {{ block.settings.caption | escape }}
+                  </p>
+              {%- when 'text' -%}
+                  <div class="image-with-text__text subtitle rte {{ block.settings.text_style }}" {{ block.shopify_attributes }}>
+                    {{ block.settings.text }}
+                  </div>
+                {%- when 'button' -%}
+                  {%- if block.settings.button_label != blank -%}
+                    <a
+                      {% if block.settings.button_link == blank %}
+                        role="link" aria-disabled="true"
+                      {% else %}
+                        href="{{ block.settings.button_link }}"
+                      {% endif %}
+                      class="custom-btn"
+                      {{ block.shopify_attributes }}
+                    >
+                      {{ block.settings.button_label | escape }} 
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <g id="Icon/arrow-right">
+                        <path id="Vector" d="M4.16663 10H15.8333" stroke="#121212" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path id="Vector_2" d="M10.8334 15L15.8334 10" stroke="#121212" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path id="Vector_3" d="M10.8334 5L15.8334 10" stroke="#121212" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                      </svg>
+                    </a>
+                  {%- endif -%}
+              {%- endcase -%}
+            {%- endfor -%}
+        </div>
+        </div>
+    </div>
+{% schema %}
+  {
+      "name": "Custom Image Banner ",
+    "settings": [
+      {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.image-with-text.settings.image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image2",
+      "label": "Mobile Image"
+    },
+      {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+        "type": "checkbox",
+        "id": "text-float",
+        "default": false,
+        "label": "No Overlap Content"
+      },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+    ],
+     "blocks": [
+    {
+      "type": "heading",
+      "name": "t:sections.image-with-text.blocks.heading.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "t:sections.image-with-text.blocks.heading.settings.heading.default",
+          "label": "t:sections.image-with-text.blocks.heading.settings.heading.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h2",
+              "label": "t:sections.all.heading_size.options__1.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.all.heading_size.options__2.label"
+            },
+            {
+              "value": "h0",
+              "label": "t:sections.all.heading_size.options__3.label"
+            },
+            {
+              "value": "hxl",
+              "label": "t:sections.all.heading_size.options__4.label"
+            },
+            {
+              "value": "hxxl",
+              "label": "t:sections.all.heading_size.options__5.label"
+            }
+          ],
+          "default": "h1",
+          "label": "t:sections.all.heading_size.label"
+        }
+      ]
+    },
+    {
+      "type": "caption",
+      "name": "t:sections.image-with-text.blocks.caption.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "caption",
+          "default": "t:sections.image-with-text.blocks.caption.settings.text.default",
+          "label": "t:sections.image-with-text.blocks.caption.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            {
+              "value": "subtitle",
+              "label": "t:sections.image-with-text.blocks.caption.settings.text_style.options__1.label"
+            },
+            {
+              "value": "caption-with-letter-spacing",
+              "label": "t:sections.image-with-text.blocks.caption.settings.text_style.options__2.label"
+            }
+          ],
+          "default": "caption-with-letter-spacing",
+          "label": "t:sections.image-with-text.blocks.caption.settings.text_style.label"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            {
+              "value": "small",
+              "label": "t:sections.image-with-text.blocks.caption.settings.caption_size.options__1.label"
+            },
+            {
+              "value": "medium",
+              "label": "t:sections.image-with-text.blocks.caption.settings.caption_size.options__2.label"
+            },
+            {
+              "value": "large",
+              "label": "t:sections.image-with-text.blocks.caption.settings.caption_size.options__3.label"
+            }
+          ],
+          "default": "medium",
+          "label": "t:sections.image-with-text.blocks.caption.settings.caption_size.label"
+        }
+      ]
+    },
+        {
+      "type": "text",
+      "name": "t:sections.image-with-text.blocks.text.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "t:sections.image-with-text.blocks.text.settings.text.default",
+          "label": "t:sections.image-with-text.blocks.text.settings.text.label"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            {
+              "value": "body",
+              "label": "t:sections.image-with-text.blocks.text.settings.text_style.options__1.label"
+            },
+            {
+              "value": "subtitle",
+              "label": "t:sections.image-with-text.blocks.text.settings.text_style.options__2.label"
+            }
+          ],
+          "default": "body",
+          "label": "t:sections.image-with-text.blocks.text.settings.text_style.label"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "t:sections.image-with-text.blocks.button.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "default": "t:sections.image-with-text.blocks.button.settings.button_label.default",
+          "label": "t:sections.image-with-text.blocks.button.settings.button_label.label",
+          "info": "t:sections.image-with-text.blocks.button.settings.button_label.info"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:sections.image-with-text.blocks.button.settings.button_link.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "button_style_secondary",
+          "default": false,
+          "label": "t:sections.image-with-text.blocks.button.settings.outline_button.label"
+        }
+      ]
+    }
+     ],
+   "presets": [
+      {
+        "name": "Custom Image Banner ",
+        "category": "Review"
+      }
+    ]
+
+}
+{% endschema %}

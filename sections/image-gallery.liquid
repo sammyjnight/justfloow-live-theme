@@ -1,0 +1,344 @@
+{%- liquid
+  assign media_aspect_ratio = section.settings.image_ratio
+  assign ratio = 1
+  assign ratio_percent = 100.0
+
+  if media_aspect_ratio == 'portrait'
+    assign ratio = 0.75
+    assign ratio_percent = 133.33
+  elsif media_aspect_ratio == 'square'
+    assign ratio = 1
+    assign ratio_percent = 100
+  elsif media_aspect_ratio == 'adapt'
+    assign ratio = section.settings.image.aspect_ratio
+    if ratio != 0 and ratio != null
+      assign ratio_percent = 100 | divided_by: ratio
+    endif
+  endif
+
+  if ratio == 0 or ratio == null
+    assign ratio = 1
+    assign ratio_percent = 100
+  endif
+-%}
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+    #three-image-banner-{{ section.id }}  .image-banner__author  path{
+        fill: {{ section.settings.clr-svg }};
+  }
+  #three-image-banner-{{ section.id }}   .image-banner__caption{
+    color:{{ section.settings.clr-svg }};
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  
+  }
+{%- endstyle -%}
+<section class="three-image-banner section-{{ section.id }}-padding  color-{{ section.settings.color_scheme }} gradient " id="three-image-banner-{{ section.id }}">
+  <div class="page-width">
+    <div class="three-image-banner-wrapper {{ section.settings.content_alignment }} {{ section.settings.layout }}">
+      {% for block in section.blocks %}
+        <div class="three-image-outer {% if block.settings.show  %} no-show-{{ block.id }} {% endif %}" >
+        {%- style -%}
+          @media screen and (min-width: 651px) {
+           #three-image-banner-{{ section.id }}  .no-show-{{ block.id }}{
+              display:none !important
+            }
+          }
+        {%- endstyle -%}
+        {% if block.settings.image %}
+          <div class="three-image-banner-item" style="--ratio-percent: {{ ratio_percent }}%;">
+          <img
+            src="{{ block.settings.image | img_url: 'master' }}"
+            alt="{{ block.settings.image.alt | escape }}"
+            class="three-image-banner-img"
+          />
+        </div>
+          {% endif %}
+           <div class="three-image-banner-content {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          <p
+            class="image-banner__caption image-with-text__text--caption {{ block.settings.text_style }} {{ block.settings.text_style }}--{{ block.settings.text_size }} {{ block.settings.text_style }}"
+            {{ block.shopify_attributes }}
+          >
+            {{ block.settings.caption | escape }}
+          </p>
+          <div class="img-gallery-desc image-banner__text image-with-text__text  rte {{ block.settings.text_style2 }}" {{ block.shopify_attributes }}>
+            {{ block.settings.text }}
+          </div>
+         {% if block.settings.name != blank %}
+          <div class="image-banner__author " {{ block.shopify_attributes }}>
+              <h4> {{ block.settings.name }}</h4>
+              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+              <path d="M8.03834 1.10997C8.20914 0.699319 8.79086 0.699318 8.96166 1.10996L10.4987 4.80556C10.5707 4.97868 10.7336 5.09696 10.9204 5.11194L14.9102 5.4318C15.3535 5.46734 15.5332 6.02059 15.1955 6.30993L12.1557 8.91378C12.0133 9.03576 11.9512 9.22715 11.9947 9.40952L12.9234 13.3028C13.0265 13.7354 12.5559 14.0773 12.1764 13.8455L8.76063 11.7592C8.60062 11.6615 8.39938 11.6615 8.23937 11.7592L4.82363 13.8455C4.44408 14.0773 3.97345 13.7354 4.07665 13.3028L5.00534 9.40952C5.04884 9.22715 4.98665 9.03576 4.84426 8.91378L1.80453 6.30993C1.46676 6.02059 1.64652 5.46734 2.08985 5.4318L6.07955 5.11194C6.26645 5.09696 6.42925 4.97868 6.50126 4.80556L8.03834 1.10997Z" fill="#121212"/>
+              </svg> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+              <path d="M8.03834 1.10997C8.20914 0.699319 8.79086 0.699318 8.96166 1.10996L10.4987 4.80556C10.5707 4.97868 10.7336 5.09696 10.9204 5.11194L14.9102 5.4318C15.3535 5.46734 15.5332 6.02059 15.1955 6.30993L12.1557 8.91378C12.0133 9.03576 11.9512 9.22715 11.9947 9.40952L12.9234 13.3028C13.0265 13.7354 12.5559 14.0773 12.1764 13.8455L8.76063 11.7592C8.60062 11.6615 8.39938 11.6615 8.23937 11.7592L4.82363 13.8455C4.44408 14.0773 3.97345 13.7354 4.07665 13.3028L5.00534 9.40952C5.04884 9.22715 4.98665 9.03576 4.84426 8.91378L1.80453 6.30993C1.46676 6.02059 1.64652 5.46734 2.08985 5.4318L6.07955 5.11194C6.26645 5.09696 6.42925 4.97868 6.50126 4.80556L8.03834 1.10997Z" fill="#121212"/>
+              </svg> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+              <path d="M8.03834 1.10997C8.20914 0.699319 8.79086 0.699318 8.96166 1.10996L10.4987 4.80556C10.5707 4.97868 10.7336 5.09696 10.9204 5.11194L14.9102 5.4318C15.3535 5.46734 15.5332 6.02059 15.1955 6.30993L12.1557 8.91378C12.0133 9.03576 11.9512 9.22715 11.9947 9.40952L12.9234 13.3028C13.0265 13.7354 12.5559 14.0773 12.1764 13.8455L8.76063 11.7592C8.60062 11.6615 8.39938 11.6615 8.23937 11.7592L4.82363 13.8455C4.44408 14.0773 3.97345 13.7354 4.07665 13.3028L5.00534 9.40952C5.04884 9.22715 4.98665 9.03576 4.84426 8.91378L1.80453 6.30993C1.46676 6.02059 1.64652 5.46734 2.08985 5.4318L6.07955 5.11194C6.26645 5.09696 6.42925 4.97868 6.50126 4.80556L8.03834 1.10997Z" fill="#121212"/>
+              </svg> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+              <path d="M8.03834 1.10997C8.20914 0.699319 8.79086 0.699318 8.96166 1.10996L10.4987 4.80556C10.5707 4.97868 10.7336 5.09696 10.9204 5.11194L14.9102 5.4318C15.3535 5.46734 15.5332 6.02059 15.1955 6.30993L12.1557 8.91378C12.0133 9.03576 11.9512 9.22715 11.9947 9.40952L12.9234 13.3028C13.0265 13.7354 12.5559 14.0773 12.1764 13.8455L8.76063 11.7592C8.60062 11.6615 8.39938 11.6615 8.23937 11.7592L4.82363 13.8455C4.44408 14.0773 3.97345 13.7354 4.07665 13.3028L5.00534 9.40952C5.04884 9.22715 4.98665 9.03576 4.84426 8.91378L1.80453 6.30993C1.46676 6.02059 1.64652 5.46734 2.08985 5.4318L6.07955 5.11194C6.26645 5.09696 6.42925 4.97868 6.50126 4.80556L8.03834 1.10997Z" fill="#121212"/>
+              </svg> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+              <path d="M8.03834 1.10997C8.20914 0.699319 8.79086 0.699318 8.96166 1.10996L10.4987 4.80556C10.5707 4.97868 10.7336 5.09696 10.9204 5.11194L14.9102 5.4318C15.3535 5.46734 15.5332 6.02059 15.1955 6.30993L12.1557 8.91378C12.0133 9.03576 11.9512 9.22715 11.9947 9.40952L12.9234 13.3028C13.0265 13.7354 12.5559 14.0773 12.1764 13.8455L8.76063 11.7592C8.60062 11.6615 8.39938 11.6615 8.23937 11.7592L4.82363 13.8455C4.44408 14.0773 3.97345 13.7354 4.07665 13.3028L5.00534 9.40952C5.04884 9.22715 4.98665 9.03576 4.84426 8.91378L1.80453 6.30993C1.46676 6.02059 1.64652 5.46734 2.08985 5.4318L6.07955 5.11194C6.26645 5.09696 6.42925 4.97868 6.50126 4.80556L8.03834 1.10997Z" fill="#121212"/>
+              </svg>
+         </div>
+             {% endif %}
+        </div>
+         </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+ .image-banner__text.rte.body {
+    font-family: Figtree;
+    line-height: 24px;
+    margin: 5px 0 16px;
+}
+  
+  .image-banner__caption{
+     letter-spacing: normal;
+    font-family: Figtree;
+    line-height: 24px; /* 162.5% */
+    margin: 0;
+  }
+  .three-image-banner-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px; /* Adjust spacing between images */
+  }
+.three-image-outer {
+    flex: 1;
+   
+}
+  .three-image-banner-content{
+   display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 20px;
+}
+ .three-image-banner-item {
+    flex: 1;
+    overflow: hidden;
+    max-height: 420px;
+    display: flex
+;
+}
+
+  .three-image-banner-img {
+    width: 100%;
+    height:  100%;
+    object-fit: cover;
+    max-height: inherit; /* Ensures that the image respects the max-height */
+  }
+  @media screen and (min-width: 651px) and (max-width: 991px) {
+  .image-banner__caption {
+    line-height: 20px;
+    font-size: 12px;
+}
+    .image-banner__text.rte.body {
+    line-height: 18px;
+    margin: 5px 0 10px;
+    font-size: 12px;
+}
+    .three-image-banner-wrapper {
+    gap: 10px; /* Adjust spacing between images */
+  }
+}
+  @media screen and (max-width: 650px) {
+ .three-image-banner-wrapper {
+       gap: 40px;
+      flex-direction: column;
+  }
+      .image-banner__text.rte.body {
+      margin: 5px 0;
+  }
+    .three-image-banner-wrapper.center.two{
+     display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 15px;
+    }
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "Three Image Banner",
+  "settings": [
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "t:sections.all.colors.label",
+        "default": "scheme-1"
+      },
+      {
+        "type": "color",
+        "id": "clr-svg",
+        "label": "Ratings and Dots Color",
+        "default": "#000"
+      },
+     {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.rich-text.settings.content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.rich-text.settings.content_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.rich-text.settings.content_alignment.options__3.label"
+        }
+      ],
+      "default": "left",
+      "label": "t:sections.rich-text.settings.content_alignment.label"
+    },
+     {
+          "type": "select",
+          "id": "layout",
+          "options": [
+            {
+              "value": "one",
+              "label": "Show One Column"
+            },
+            {
+              "value": "two",
+              "label": "Show Two Column"
+            }
+          ],
+          "default": "one",
+          "label": "Mobile Column Layout"
+        },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    
+    {
+      "type": "image_block",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show",
+          "default": false,
+          "label": "Show On Desktop"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "default": "With a blend of Lions Mane",
+          "label": "Caption"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            {
+              "value": "subtitle",
+              "label": "Subtitle"
+            },
+            {
+              "value": "caption-with-letter-spacing",
+              "label": "Caption with Letter Spacing"
+            }
+          ],
+          "default": "caption-with-letter-spacing",
+          "label": "Text Style"
+        },
+        {
+          "type": "select",
+          "id": "text_size",
+          "options": [
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "large",
+              "label": "Large"
+            }
+          ],
+          "default": "medium",
+          "label": "Text Size"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>“I’ve been taking Genius Mind since 2012 because it’s the simplest, most straightforward way for me to get my basis of important vitamins, minerals, and other high-quality ingredients like bacterial cultures and botanicals.”</p>",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "text_style2",
+          "options": [
+            {
+              "value": "body",
+              "label": "Body"
+            },
+            {
+              "value": "subtitle",
+              "label": "Subtitle"
+            }
+          ],
+          "default": "body",
+          "label": "Text Style 2"
+        },
+         {
+          "type": "text",
+          "id": "name",
+          "default": "Mandy A.",
+          "label": "Member Name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+     "name": "Three Image Banner",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

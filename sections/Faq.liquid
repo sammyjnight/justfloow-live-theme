@@ -1,0 +1,291 @@
+<!-- Shopify Liquid: FAQ Accordion with Blocks Schema -->
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "settings": [
+     {
+          "type": "html",
+          "id": "heading",
+          "default": "Frequently Asked",
+          "label": "t:sections.image-banner.blocks.heading.settings.heading.label"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h2",
+              "label": "t:sections.all.heading_size.options__1.label"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.all.heading_size.options__2.label"
+            },
+            {
+              "value": "h0",
+              "label": "t:sections.all.heading_size.options__3.label"
+            },
+            {
+              "value": "hxl",
+              "label": "t:sections.all.heading_size.options__4.label"
+            },
+            {
+              "value": "hxxl",
+              "label": "t:sections.all.heading_size.options__5.label"
+            }
+          ],
+          "default": "h1",
+          "label": "t:sections.all.heading_size.label"
+        },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    { 
+     "type":"header",
+     "content":"Section Spacing Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Top Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Bottom Desktop",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom Mobile",
+      "default": 0
+     },
+     {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Top Mobile",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Margin Bottom Mobile",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_question",
+      "name": "FAQ Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "What is Genius Mind?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Genius Mind is a science-backed cognitive supplement designed to enhance mental performance for ambitious individuals. Formulated by nutritionists and supported by neuroscience, it contains 17 natural ingredients that boost focus, memory, and clarity. </p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+    "name": "FAQ Accordion",
+      "category": "FAQ"
+    }
+  ]
+}
+{% endschema %}
+
+<!-- Section Template -->
+<style>
+  .custom-faq-head h2 {
+    margin: 0 0 20px;
+}
+  .custom-panel {
+    display: none;
+     padding: 0 0 25px;
+    font-feature-settings: 'liga' off, 'clig' off;
+    /* Text/16px/Regular */
+    font-family: FIGTREE;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    color: var(--Text-Blue, #3E3E59);
+    line-height: 26px; /* 162.5% */
+  }
+  .custom-accordion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-feature-settings: 'liga' off, 'clig' off;
+    /* Text/18px/Semibold */
+    font-family: figtree;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 30px;
+    padding: 20px 0;
+    letter-spacing: -.4px;
+    line-height: 1.3;
+  }
+  .custom-accordion-inner{
+    border-bottom: 1px solid var(--Black-300, #CBCBCB);
+  }
+  .custom-faq-question-content p {
+    margin: 0;
+    line-height: 1.3;
+}
+  #custom-faq-{{ section.id }}{
+    background: {{ section.settings.bg_color }};
+    margin:auto;
+    padding-top:{{ section.settings.padding_top_desktop }}px;
+    padding-bottom:{{ section.settings.padding_bottom_desktop }}px;
+    margin-top:{{ section.settings.margin_top_desktop }}px;
+    margin-bottom:{{ section.settings.margin_bottom_desktop }}px;
+  }
+   @media screen and (max-width: 650px) {
+    #custom-faq-{{ section.id }} {
+      padding-top:{{ section.settings.padding_top_mobile }}px !important;
+      padding-bottom:{{ section.settings.padding_bottom_mobile }}px !important;
+      margin-top:{{ section.settings.margin_top_mobile }}px !important;
+      margin-bottom:{{ section.settings.margin_bottom_mobile }}px !important;
+    }
+      /* .custom-accordion {
+      font-family: Inter;
+      font-size: 16px;
+    } */
+    }
+</style>
+
+<div class="custom-faq-accordion-main  color-{{ section.settings.color_scheme }} gradient " id="custom-faq-{{ section.id }}">
+  <div class="page-width">
+    <div class="custom-faq-head" id="custom-faq">
+      <h2
+        class="banner__heading inline-richtext {{ section.settings.heading_size }}"
+        {{ section.shopify_attributes }}
+      >
+        {{ section.settings.heading }}
+      </h2>
+    </div>
+    <div class="custom-faq-question-content {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      {% for block in section.blocks %}
+       <div class="custom-accordion-inner">
+          <div class="custom-accordion">
+            <p>{{ block.settings.question }}</p>
+            <span class="custom-icon">
+              <svg class="custom-plus-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.75 5.8335C14.75 5.41928 14.4142 5.0835 14 5.0835C13.5858 5.0835 13.25 5.41928 13.25 5.8335V13.2502H5.83331C5.4191 13.2502 5.08331 13.5859 5.08331 14.0002C5.08331 14.4144 5.4191 14.7502 5.83331 14.7502H13.25V22.1668C13.25 22.581 13.5858 22.9168 14 22.9168C14.4142 22.9168 14.75 22.581 14.75 22.1668V14.7502H22.1666C22.5809 14.7502 22.9166 14.4144 22.9166 14.0002C22.9166 13.5859 22.5809 13.2502 22.1666 13.2502H14.75V5.8335Z" fill="#121212"/>
+              </svg>
+             
+                <svg  class="custom-minus-icon" style="display:none; xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                  <path d="M5.65131 14H21.9846" stroke="#121212" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+          </div>
+          <div class="custom-panel">
+            <p>{{ block.settings.answer }}</p>
+          </div>
+       </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const accordions = document.querySelectorAll(".custom-faq-accordion-main .custom-accordion");
+
+    accordions.forEach(accordion => {
+      accordion.addEventListener("click", function() {
+        const panel = this.nextElementSibling;
+        const isActive = this.classList.contains("active");
+        const iconPlus = this.querySelector(".custom-plus-icon");
+        const iconMinus = this.querySelector(".custom-minus-icon");
+
+        // Close other open accordions
+        document.querySelectorAll(".custom-faq-accordion-main .custom-accordion.active").forEach(openAccordion => {
+          openAccordion.classList.remove("active");
+          openAccordion.nextElementSibling.style.display = "none";
+          openAccordion.querySelector(".custom-plus-icon").style.display = "block";
+          openAccordion.querySelector(".custom-minus-icon").style.display = "none";
+        });
+
+        // Toggle current accordion
+        if (!isActive) {
+          this.classList.add("active");
+          panel.style.display = "block";
+          iconPlus.style.display = "none";
+          iconMinus.style.display = "block";
+        } else {
+          this.classList.remove("active");
+          panel.style.display = "none";
+          iconPlus.style.display = "block";
+          iconMinus.style.display = "none";
+        }
+      });
+    });
+  });
+</script>

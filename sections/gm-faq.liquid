@@ -1,0 +1,74 @@
+<section id="faq" class="faq section">
+  <div class="container">
+    <div class="text-center animate-in">
+      <span class="eyebrow accent-text" style="display:block;margin-bottom:16px">{{ section.settings.eyebrow }}</span>
+      <h2 class="heading-lg">{{ section.settings.heading_plain }} <span class="accent-text">{{ section.settings.heading_accent }}</span></h2>
+    </div>
+    <div class="faq__list animate-in">
+      {% for block in section.blocks %}
+        <div class="faq__item" data-faq-item>
+          <button class="faq__question" data-faq-trigger>
+            <span>{{ block.settings.question }}</span>
+            <span class="faq__chevron">&#9662;</span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              <p class="faq__answer-text">{{ block.settings.answer }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GM FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FREQUENTLY ASKED"
+    },
+    {
+      "type": "text",
+      "id": "heading_plain",
+      "label": "Heading (plain)",
+      "default": "Got Questions?"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading (accent)",
+      "default": "We've Got Answers."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question & Answer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How long does it take to feel the effects?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Most customers notice improved focus and energy within the first week."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GM FAQ"
+    }
+  ]
+}
+{% endschema %}
